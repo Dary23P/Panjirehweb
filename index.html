@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panadería Jireh | Pan Artesanal & Tradicional</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuentes de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8f5ee;
+      color: #2D1B10;
+    }
+    .font-serif-title {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .nav-btn.active {
+      background-color: #2D1B10;
+      color: #FAF7F2;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- AVISO DE PAN SALIENDO -->
+  <aside id="ui-top-banner" aria-label="Aviso del horno" class="bg-[#2D1B10] text-[#FAF7F2] text-xs py-2 px-4 text-center font-medium">
+    🥖 ¡Horneadas del día! 🥖
+  </aside>
+
+  <!-- BANNER DE SATURACIÓN / ALTA DEMANDA -->
+  <div id="demand-banner" class="hidden bg-[#A33B26] text-white py-3 px-4 text-center font-semibold text-xs sm:text-sm">
+    ⚠️ Por alta demanda, no estamos recibiendo más encargos por hoy. Agradecemos su preferencia y comprensión.
+  </div>
+
+  <!-- MENU PRINCIPAL -->  
+  <header class="bg-[#FAF7F2]/95 backdrop-blur sticky top-0 z-40 border-b border-[#E8DFC8]">
+    <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between gap-2">
+      <div onclick="switchTab(sectionOrder[0])" class="cursor-pointer shrink-0">
+        <h1 id="ui-brand-name" class="font-serif-title text-2xl md:text-3xl font-bold tracking-tight text-[#2D1B10]">
+          Panadería Jireh
+        </h1>
+        <p id="ui-brand-slogan" class="text-[11px] uppercase tracking-widest text-[#B37B24] font-semibold">Tradición en cada bocado</p>
+      </div>
+
+      <!-- BOTONES DE PESTAÑAS -->
+      <nav id="main-nav-container" class="flex items-center gap-1 sm:gap-2 overflow-x-auto scrollbar-none py-1"></nav>
+
+      <!-- BOTÓN DE COMPRAS -->
+      <button onclick="toggleCart()" class="relative bg-[#E2A740] hover:bg-[#D49826] text-[#2D1B10] px-3.5 sm:px-4 py-2 rounded-full font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition shrink-0">
+        <span>🧺</span>
+        <span class="hidden sm:inline">Tu Canasta</span>
+        <span id="cart-count" class="bg-[#2D1B10] text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- VISTA 1: MENU PRINCIPAL -->
+  <section id="view-menu" class="tab-view flex-grow max-w-6xl mx-auto px-4 py-8 w-full">
+    <div class="text-center mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#B37B24] bg-[#F1E8D9] px-3 py-1 rounded-full">Recetas con amor y dedicación</span>
+      <h2 id="ui-hero-title" class="font-serif-title text-3xl md:text-5xl font-bold text-[#2D1B10] mt-3">
+        El aroma a pan recién horneado
+      </h2>
+      <p id="ui-hero-subtitle" class="text-[#635246] text-sm md:text-base mt-2 max-w-xl mx-auto">
+        Explora nuestro catálogo completo de pan de diario, pan dulce tradicional y repostería casera.
+      </p>
+    </div>
+
+    <!-- Filtro de categoría -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-6 scrollbar-none" id="category-filters"></div>
+
+    <!-- Vista de productos -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- VISTA 2: APARTADO DE ESPECIALES -->
+  <section id="view-especiales" class="tab-view hidden flex-grow max-w-6xl mx-auto px-4 py-8 w-full">
+    <div class="text-center mb-10">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#B37B24] bg-[#F1E8D9] px-3 py-1 rounded-full">Recetas Estrellas</span>
+      <h2 class="font-serif-title text-3xl md:text-5xl font-bold text-[#2D1B10] mt-3">
+        Nuestras Especialidades
+      </h2>
+      <p id="ui-specials-subtitle" class="text-[#635246] text-sm md:text-base mt-2 max-w-xl mx-auto">
+        Una variedad irresistible que reúne lo mejor de nuestro horno. Calidad diaria e ingredientes seleccionados para acompañar tus mejores momentos.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="especiales-grid"></div>
+  </section>
+
+  <!-- VISTA 3: CALENDARIO EXCLUSIVO DE EVENTOS Y DÍAS FESTIVOS -->
+  <section id="view-calendario" class="tab-view hidden flex-grow max-w-6xl mx-auto px-4 py-8 w-full">
+    <div class="text-center mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#B37B24] bg-[#F1E8D9] px-3 py-1 rounded-full">Celebraciones & Temporadas</span>
+      <h2 class="font-serif-title text-3xl md:text-5xl font-bold text-[#2D1B10] mt-3">
+        Calendario de Eventos y Días Festivos
+      </h2>
+      <p class="text-[#635246] text-sm md:text-base mt-2 max-w-xl mx-auto">
+        Descubre nuestras fechas festivas, temporadas especiales y horneadas destacadas del año.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- COLUMNA IZQUIERDA (7 cols): CALENDARIO VISUAL CON ÍCONOS FESTIVOS -->
+      <div class="lg:col-span-7 bg-[#F3ECE0] p-6 sm:p-8 rounded-3xl border border-[#E8DFC8] shadow-sm">
+        <div class="flex items-center justify-between mb-6">
+          <button type="button" onclick="changeMonth(-1)" class="w-10 h-10 rounded-full bg-white hover:bg-[#2D1B10] hover:text-white text-[#2D1B10] font-bold flex items-center justify-center shadow-sm transition">&lt;</button>
+          <h3 id="calendar-month-year" class="font-serif-title font-bold text-xl sm:text-2xl text-[#2D1B10] capitalize">Diciembre 2026</h3>
+          <button type="button" onclick="changeMonth(1)" class="w-10 h-10 rounded-full bg-white hover:bg-[#2D1B10] hover:text-white text-[#2D1B10] font-bold flex items-center justify-center shadow-sm transition">&gt;</button>
+        </div>
+
+        <div class="grid grid-cols-7 text-center text-xs font-bold text-[#8A796E] uppercase mb-3">
+          <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+        </div>
+
+        <div id="calendar-days-grid" class="grid grid-cols-7 gap-2 text-center"></div>
+
+        <div class="mt-6 pt-4 border-t border-[#E5DBCB] flex flex-wrap items-center justify-center gap-4 text-xs text-[#635246]">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-lg bg-[#FBF4E8] border-2 border-[#E2A740] inline-block"></span> Día Festivo / Evento</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-lg bg-[#2D1B10] inline-block"></span> Día Seleccionado</span>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA (5 cols): LISTA DE EVENTOS Y DETALLE DEL DÍA -->
+      <div class="lg:col-span-5 space-y-4">
+        <div id="selected-event-highlight" class="hidden bg-white p-5 rounded-3xl border-2 border-[#E2A740] shadow-sm"></div>
+        
+        <h3 class="font-serif-title text-xl font-bold text-[#2D1B10] px-1">Eventos y Festividades del Año</h3>
+        <div id="events-list" class="space-y-3"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VISTA 4: MI PEDIDO (CONSULTAR ESTADO POR NOMBRE + PROGRAMAR ENCARGO) -->
+  <section id="view-rastreo" class="tab-view hidden flex-grow max-w-6xl mx-auto px-4 py-8 w-full">
+    <div class="text-center mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#B37B24] bg-[#F1E8D9] px-3 py-1 rounded-full">Atención y Encargos</span>
+      <h2 class="font-serif-title text-3xl md:text-5xl font-bold text-[#2D1B10] mt-3">
+        Mi Pedido y Encargos
+      </h2>
+      <p class="text-[#635246] text-sm md:text-base mt-2 max-w-xl mx-auto">
+        Consulta el avance de tu orden con tu nombre o programa un encargo especial para tu próxima celebración.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- COLUMNA IZQUIERDA (7 cols): BUSCAR MI PEDIDO POR NOMBRE -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="bg-white p-6 rounded-3xl border border-[#E8DFC8] shadow-sm">
+          <h3 class="font-serif-title text-xl font-bold text-[#2D1B10] mb-1">🔍 Consultar Estado de mi Pedido</h3>
+          <p class="text-xs text-[#635246] mb-4">Escribe el nombre con el que registraste tu pedido (o tu número de papelito si te dieron uno en fecha especial).</p>
+          
+          <form onsubmit="searchOrderByQuery(event)" class="flex flex-col sm:flex-row gap-3">
+            <input type="text" id="track-order-input" placeholder="Ej. Familia López o María Pérez" required class="flex-grow text-sm px-4 py-3 border border-[#E8DFC8] rounded-2xl font-semibold focus:outline-none focus:border-[#E2A740]">
+            <button type="submit" class="bg-[#2D1B10] hover:bg-black text-white px-6 py-3 rounded-2xl font-bold text-sm transition shrink-0">
+              Buscar Pedido
+            </button>
+          </form>
+        </div>
+
+        <div id="track-result-container" class="space-y-4"></div>
+      </div>
+
+      <!-- COLUMNA DERECHA (5 cols): FORMULARIO PARA PROGRAMAR ENCARGO POR FECHA -->
+      <div class="lg:col-span-5 bg-white p-6 rounded-3xl border border-[#E8DFC8] shadow-sm">
+        <h3 class="font-serif-title text-xl font-bold text-[#2D1B10] mb-1">🥖 Programar Encargo por Fecha</h3>
+        <p class="text-xs text-[#635246] mb-4 leading-relaxed">¿Tienes un festejo familiar? Reserva tus panes o pasteles con anticipación.</p>
+
+        <!-- ESTADO DE CUPO DE LA FECHA SELECCIONADA -->
+        <div id="date-capacity-box" class="mb-4 p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E8DFC8]">
+          <div class="flex justify-between items-center text-xs font-bold text-[#2D1B10] mb-1">
+            <span>Fecha: <span id="selected-date-label" class="text-[#B37B24]">Hoy</span></span>
+            <span id="selected-date-status" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px]">Disponible</span>
+          </div>
+          <p id="selected-date-detail" class="text-[11px] text-[#635246]">Capacidad disponible para encargos.</p>
+        </div>
+        
+        <form onsubmit="handleScheduledOrder(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-[#2D1B10] uppercase mb-1">¿En qué local recogerás tu pedido?</label>
+            <select id="order-branch" required class="w-full text-sm px-3 py-2 border border-[#E8DFC8] rounded-xl bg-[#FAF7F2] font-semibold text-[#2D1B10] focus:outline-none focus:border-[#E2A740]"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#2D1B10] uppercase mb-1">Nombre Completo (Clave de búsqueda)</label>
+            <input type="text" id="order-name" required placeholder="Ej. Familia López" class="w-full text-sm px-3 py-2 border border-[#E8DFC8] rounded-xl focus:outline-none focus:border-[#E2A740]">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-[#2D1B10] uppercase mb-1">Fecha de Entrega</label>
+              <input type="date" id="order-date" onchange="onOrderDateChange(this.value)" required class="w-full text-xs px-2.5 py-2 border border-[#E8DFC8] rounded-xl focus:outline-none focus:border-[#E2A740]">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#2D1B10] uppercase mb-1">Hora Estimada</label>
+              <input type="time" id="order-time" required class="w-full text-xs px-2.5 py-2 border border-[#E8DFC8] rounded-xl focus:outline-none focus:border-[#E2A740]">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#2D1B10] uppercase mb-1">Cantidad de Pan / Filas / Piezas</label>
+            <input type="number" id="order-qty" min="1" value="1" required class="w-full text-sm px-3 py-2 border border-[#E8DFC8] rounded-xl focus:outline-none focus:border-[#E2A740]">
+            <p class="text-[10px] text-[#8A796E] mt-1">Total aproximado de filas, unidades o pasteles para medir el cupo del horno.</p>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#2D1B10] uppercase mb-1">Detalle del Pedido</label>
+            <textarea id="order-notes" rows="2" required placeholder="Ej. 1 Pastel Golden entero + 20 Shecas" class="w-full text-sm px-3 py-2 border border-[#E8DFC8] rounded-xl focus:outline-none focus:border-[#E2A740]"></textarea>
+          </div>
+          <button type="submit" id="calendar-submit-btn" class="w-full bg-[#E2A740] hover:bg-[#D49826] text-[#2D1B10] py-3 rounded-xl font-bold text-sm shadow transition">
+            Registrar Encargo y Enviar
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VISTA 5: APARTADO DE UBICACIÓN & HORARIOS -->
+  <section id="view-ubicacion" class="tab-view hidden flex-grow max-w-6xl mx-auto px-4 py-8 w-full">
+    <div class="text-center mb-10">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#B37B24] bg-[#F1E8D9] px-3 py-1 rounded-full">Encuéntranos</span>
+      <h2 class="font-serif-title text-3xl md:text-5xl font-bold text-[#2D1B10] mt-3">
+        Nuestra Ubicación & Horarios
+      </h2>
+      <p class="text-[#635246] text-sm md:text-base mt-2 max-w-xl mx-auto">
+        Visítanos en nuestra tienda física para disfrutar del pan recién horneado y la calidez de nuestro servicio.
+      </p>
+    </div>
+
+    <div id="branches-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+  </section>
+
+  <!-- LATERAL DE LA CHAROLA / CARRITO -->
+  <div id="cart-drawer" class="fixed inset-0 bg-black/40 z-50 hidden flex justify-end">
+    <div class="bg-[#FAF7F2] w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-[#E8DFC8] flex items-center justify-between">
+        <h3 class="font-serif-title text-xl font-bold text-[#2D1B10]">Tu Carrito de Pan</h3>
+        <button onclick="toggleCart()" class="text-[#635246] hover:text-[#2D1B10] text-2xl font-bold">&times;</button>
+      </div>
+
+      <div id="cart-items" class="flex-grow overflow-y-auto p-5 space-y-4"></div>
+
+      <div class="p-5 border-t border-[#E8DFC8] bg-white space-y-3">
+        <div class="grid grid-cols-1 gap-2 bg-[#FAF7F2] p-3 rounded-2xl border border-[#E8DFC8]">
+          <div>
+            <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Tu Nombre (Para buscar tu pedido):</label>
+            <input type="text" id="cart-customer-name" required placeholder="Ej. Ana Gómez" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white focus:outline-none focus:border-[#E2A740]">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Local donde harás y recogerás el pedido:</label>
+            <select id="cart-branch" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white font-semibold text-[#2D1B10] focus:outline-none focus:border-[#E2A740]"></select>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center pt-1">
+          <span class="font-semibold text-lg text-[#2D1B10]">Total Estimado:</span>
+          <span id="cart-total" class="font-serif-title font-bold text-2xl text-[#2D1B10]">Q0.00</span>
+        </div>
+        
+        <div id="cart-disabled-msg" class="hidden text-xs text-center text-[#A33B26] font-semibold p-2 bg-red-50 rounded-lg border border-red-200">
+          Por alta demanda, la recepción de pedidos está pausada temporalmente.
+        </div>
+
+        <button id="cart-submit-btn" onclick="sendOrderWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white py-3.5 rounded-xl font-bold text-center flex items-center justify-center gap-2 shadow-md transition">
+          <span>Enviar Pedido a WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PANEL DE CONTROL DE ADMINISTRACIÓN -->
+  <div id="admin-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl max-h-[94vh] flex flex-col">
+      <div class="flex justify-between items-center pb-3 border-b border-[#E8DFC8] shrink-0">
+        <div>
+          <h3 class="font-serif-title text-lg sm:text-xl font-bold text-[#2D1B10]">Panel de Control Jireh</h3>
+          <p class="text-[11px] text-[#635246]">Pedidos por Local, Fotos y Precios, Días Festivos y Ubicaciones</p>
+        </div>
+        <button onclick="toggleAdminModal()" class="text-2xl font-bold text-[#635246] hover:text-[#2D1B10] px-2">&times;</button>
+      </div>
+
+      <!-- PESTAÑAS INTERNAS DEL PANEL (FIJAS, COMPLETAS Y SIN SCROLL) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 border-b border-[#E8DFC8] py-3 shrink-0">
+        <button type="button" onclick="switchAdminSubtab('pedidos')" id="subtab-btn-pedidos" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-[#2D1B10] text-white text-center leading-tight transition">
+          📋 Pedidos y Caja
+        </button>
+        <button type="button" onclick="switchAdminSubtab('recetas')" id="subtab-btn-recetas" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-[#EFE8DC] text-[#2D1B10] text-center leading-tight transition">
+          🥖 Recetas y Fotos
+        </button>
+        <button type="button" onclick="switchAdminSubtab('cupos')" id="subtab-btn-cupos" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-[#EFE8DC] text-[#2D1B10] text-center leading-tight transition">
+          🎄 Festivos y Cupos
+        </button>
+        <button type="button" onclick="switchAdminSubtab('diseno')" id="subtab-btn-diseno" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-[#EFE8DC] text-[#2D1B10] text-center leading-tight transition">
+          🎨 Textos y Locales
+        </button>
+      </div>
+
+      <div id="admin-modal-scroll" class="flex-grow overflow-y-auto space-y-5 pt-4 pr-1">
+        
+        <!-- SUBPESTAÑA 1: GESTIÓN DE PEDIDOS POR LOCAL -->
+        <div id="admin-subtab-pedidos" class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FAF7F2] p-3.5 rounded-2xl border border-[#E8DFC8]">
+            <div>
+              <span class="text-xs font-bold text-[#2D1B10] block">Filtrar pedidos por Local:</span>
+              <span class="text-[11px] text-[#635246]">Usa <strong>0</strong> o deja vacío el papelito si no es fecha de alta demanda.</span>
+            </div>
+            <select id="admin-branch-filter" onchange="renderAdminOrders()" class="text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white font-bold text-[#2D1B10]"></select>
+          </div>
+          <div id="admin-orders-list" class="space-y-3"></div>
+        </div>
+
+        <!-- SUBPESTAÑA 2: AGREGAR/EDITAR RECETAS Y SUBIR IMÁGENES -->
+        <div id="admin-subtab-recetas" class="hidden space-y-5">
+          <div id="product-editor-box" class="p-4 rounded-2xl bg-[#FBF4E8] border-2 border-[#E2A740] space-y-3 transition-all">
+            <div class="flex justify-between items-center">
+              <h4 id="product-form-title" class="text-xs font-bold uppercase text-[#B37B24] tracking-wider">➕ Agregar Nueva Receta / Pan al Menú</h4>
+              <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden text-xs bg-red-100 text-red-700 px-2.5 py-1 rounded-lg font-bold">Cancelar edición</button>
+            </div>
+            
+            <input type="hidden" id="edit-prod-id" value="">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="sm:col-span-2">
+                <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Nombre del Pan o Receta:</label>
+                <input type="text" id="prod-name" placeholder="Ej. Pan de Banano Artesanal" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Precio (Q):</label>
+                <input type="number" id="prod-price" step="0.25" placeholder="Ej. 5.00" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white">
+              </div>
+            </div>
+
+            <!-- SUBIR IMAGEN DEL PRODUCTO -->
+            <div class="bg-white p-3 rounded-xl border border-[#E8DFC8] space-y-2">
+              <label class="block text-[10px] font-bold text-[#2D1B10] uppercase">📸 Imagen del Producto (Opcional):</label>
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                <input type="file" id="prod-image-file" accept="image/*" onchange="handleProductImageUpload(event)" class="text-xs text-[#635246] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#2D1B10] file:text-white hover:file:bg-black cursor-pointer">
+                <button type="button" id="remove-prod-img-btn" onclick="clearProductImage()" class="hidden text-[11px] text-red-600 font-bold underline">Quitar imagen</button>
+              </div>
+              <input type="text" id="prod-image-url" oninput="previewProductImageUrl(this.value)" placeholder="O pega aquí el enlace (URL) de una imagen..." class="w-full text-xs px-3 py-1.5 border border-[#E8DFC8] rounded-lg bg-[#FAF7F2]">
+              
+              <div id="prod-image-preview-box" class="hidden pt-1">
+                <img id="prod-image-preview" src="" alt="Vista previa" class="h-24 w-32 object-cover rounded-xl border border-[#E8DFC8]">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Descripción:</label>
+              <textarea id="prod-desc" rows="2" placeholder="Describe el pan o receta..." class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Categoría:</label>
+                <select id="prod-cat" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white font-semibold">
+                  <option value="sal">Pan de Sal & Diario</option>
+                  <option value="dulce">Pan Dulce Tradicional</option>
+                  <option value="especiales">Especiales del Horno</option>
+                  <option value="postres">Pastelería & Repostería</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Etiqueta Especial (Opcional):</label>
+                <input type="text" id="prod-badge" placeholder="Ej. Favorito de la Casa" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white">
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-4 pt-1">
+              <label class="flex items-center gap-2 text-xs font-semibold text-[#2D1B10] cursor-pointer">
+                <input type="checkbox" id="prod-is-special" class="rounded text-[#E2A740]">
+                Mostrar también en "⭐ Especiales"
+              </label>
+              <label class="flex items-center gap-2 text-xs font-semibold text-[#2D1B10] cursor-pointer">
+                <input type="checkbox" id="prod-is-seasonal" class="rounded text-[#E2A740]">
+                Es pan de temporada (Permite ocultarlo fuera de fecha)
+              </label>
+            </div>
+
+            <button type="button" onclick="saveProductFromPhone()" id="save-prod-btn" class="w-full py-2.5 bg-[#2D1B10] hover:bg-black text-white text-xs font-bold rounded-xl shadow transition">
+              💾 Guardar y Publicar en la Página
+            </button>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase text-[#B37B24] tracking-wider mb-2">Catálogo Actual (Toca "Editar" para cambiar foto, precio o texto):</h4>
+            <div class="space-y-2" id="admin-products-list"></div>
+          </div>
+        </div>
+
+        <!-- SUBPESTAÑA 3: DÍAS FESTIVOS CON ÍCONOS Y CUPOS POR FECHA -->
+        <div id="admin-subtab-cupos" class="hidden space-y-5">
+          <!-- AGREGAR DÍA FESTIVO / EVENTO CON ÍCONO -->
+          <div class="p-4 rounded-2xl bg-[#FBF4E8] border border-[#E2A740]/50 space-y-3">
+            <h4 class="text-xs font-bold uppercase text-[#B37B24] tracking-wider">🎄 Agregar Día Festivo o Evento Especial al Calendario:</h4>
+            <p class="text-xs text-[#635246]">Elige un ícono (bota navideña, bastones, árbol, etc.) para que ese día destaque visualmente en el calendario.</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Fecha Festiva:</label>
+                <input type="date" id="new-event-date" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Ícono Temático del Día:</label>
+                <select id="new-event-icon" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white font-semibold">
+                  <option value="🎄">🎄 Árbol de Navidad / Festivo</option>
+                  <option value="🧦">🧦 Bota Navideña</option>
+                  <option value="🍬">🍬 Bastones de Caramelo</option>
+                  <option value="🎅">🎅 Temporada Navideña</option>
+                  <option value="👑">👑 Día de Reyes (Rosca)</option>
+                  <option value="🌼">🌼 Día de Muertos / Noviembre</option>
+                  <option value="❤️">❤️ Día del Cariño / Especial</option>
+                  <option value="💐">💐 Día de la Madre</option>
+                  <option value="🎂">🎂 Celebración / Pasteles</option>
+                  <option value="🥖">🥖 Horneada Especial</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input type="text" id="new-event-title" placeholder="Nombre (ej. Nochebuena - Pan Navideño)" class="text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white">
+              <input type="text" id="new-event-time" placeholder="Nota o Horario (ej. Desde 6:00 AM)" class="text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white">
+            </div>
+
+            <button type="button" onclick="addNewCalendarEvent()" class="w-full py-2.5 bg-[#E2A740] hover:bg-[#D49826] text-[#2D1B10] text-xs font-bold rounded-xl shadow">
+              + Publicar Día Festivo en el Calendario
+            </button>
+            <div id="admin-events-list" class="space-y-1.5 pt-2"></div>
+          </div>
+
+          <!-- INTERRUPTOR DE ALTA DEMANDA Y LÍMITE DE CUPOS -->
+          <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E8DFC8] flex items-center justify-between">
+            <div>
+              <h4 class="font-bold text-sm text-[#2D1B10]">Pausar pedidos por alta demanda</h4>
+              <p class="text-xs text-[#635246]">Bloquea nuevos encargos si el horno está lleno.</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="toggle-demand" onchange="toggleHighDemand(this.checked)" class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#A33B26]"></div>
+            </label>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white border border-[#E8DFC8] space-y-3">
+            <h4 class="text-xs font-bold uppercase text-[#B37B24] tracking-wider">📊 Control de Límite de Pedidos por Fecha:</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-[#2D1B10] mb-1">Límite diario general (piezas/filas):</label>
+                <div class="flex gap-2">
+                  <input type="number" id="admin-default-limit" min="1" class="w-full text-xs px-3 py-1.5 border border-[#E8DFC8] rounded-xl bg-white">
+                  <button type="button" onclick="saveDefaultLimit()" class="px-3 py-1.5 bg-[#2D1B10] text-white text-xs font-bold rounded-xl">Guardar</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-[#2D1B10] mb-1">Ajustar fecha específica:</label>
+                <div class="flex gap-1.5">
+                  <input type="date" id="admin-specific-date" onchange="loadAdminDateInfo(this.value)" class="w-full text-xs px-2 py-1.5 border border-[#E8DFC8] rounded-xl bg-white">
+                  <input type="number" id="admin-specific-limit" placeholder="Límite" class="w-20 text-xs px-2 py-1.5 border border-[#E8DFC8] rounded-xl bg-white">
+                  <button type="button" onclick="saveSpecificDateLimit()" class="px-2.5 py-1.5 bg-[#E2A740] text-[#2D1B10] text-xs font-bold rounded-xl">Fijar</button>
+                </div>
+              </div>
+            </div>
+            <div id="admin-date-status-bar" class="hidden pt-2 border-t border-[#E8DFC8] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span id="admin-date-counter" class="font-semibold text-[#2D1B10]"></span>
+              <div class="flex gap-2">
+                <button type="button" onclick="resetDateCount()" class="px-2.5 py-1 bg-white border border-gray-300 rounded-lg text-[11px] font-bold">Reiniciar a 0</button>
+                <button type="button" onclick="toggleManualCloseDate()" id="admin-manual-close-btn" class="px-2.5 py-1 bg-[#A33B26] text-white rounded-lg text-[11px] font-bold">Cerrar Día Manualmente</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBPESTAÑA 4: EDITAR TEXTOS, ORDEN Y UBICACIONES -->
+        <div id="admin-subtab-diseno" class="hidden space-y-5">
+          <!-- GESTOR DE UBICACIONES, HORARIOS Y GOOGLE MAPS -->
+          <div id="branch-editor-box" class="p-4 rounded-2xl bg-[#FBF4E8] border-2 border-[#E2A740]/70 space-y-3 transition-all">
+            <div class="flex justify-between items-center">
+              <h4 id="branch-form-title" class="text-xs font-bold uppercase text-[#B37B24] tracking-wider">📍 Agregar Nueva Ubicación / Local</h4>
+              <button type="button" id="cancel-branch-edit-btn" onclick="resetBranchForm()" class="hidden text-xs bg-red-100 text-red-700 px-2.5 py-1 rounded-lg font-bold">Cancelar edición</button>
+            </div>
+
+            <input type="hidden" id="edit-branch-id" value="">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Nombre del Local:</label>
+                <input type="text" id="br-name" placeholder="Ej. Local Central - Jireh" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">WhatsApp del Local (con 502):</label>
+                <input type="text" id="br-phone" placeholder="Ej. 50212345678" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Dirección Exacta:</label>
+              <input type="text" id="br-address" placeholder="Ej. 4ta Avenida 3-20 Zona 1" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Horario de Atención:</label>
+                <input type="text" id="br-hours" placeholder="Ej. Lunes a Domingo: 5:30 AM – 8:00 PM" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Nota de Horno (Opcional):</label>
+                <input type="text" id="br-hot-hours" placeholder="Ej. Salidas calientes: 6:00 AM y 1:00 PM" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Enlace de Google Maps (Opcional):</label>
+              <input type="url" id="br-maps" placeholder="https://maps.app.goo.gl/..." class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white">
+            </div>
+
+            <button type="button" onclick="saveBranchFromPhone()" id="save-branch-btn" class="w-full py-2.5 bg-[#2D1B10] hover:bg-black text-white text-xs font-bold rounded-xl shadow transition">
+              💾 Guardar Ubicación
+            </button>
+
+            <div class="pt-2 border-t border-[#E2A740]/30">
+              <p class="text-[10px] font-bold uppercase text-[#2D1B10] mb-2">Locales actuales:</p>
+              <div id="admin-branches-list" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E8DFC8] space-y-3">
+            <h4 class="text-xs font-bold uppercase text-[#B37B24] tracking-wider">↕️ Mover Secciones de Lugar (Orden del Menú Principal):</h4>
+            <div id="admin-sections-order-list" class="space-y-2"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white border border-[#E8DFC8] space-y-3">
+            <h4 class="text-xs font-bold uppercase text-[#B37B24] tracking-wider">✏️ Editar Textos y Encabezados de la Página:</h4>
+            <div>
+              <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Franja Superior:</label>
+              <input type="text" id="cfg-top-banner" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Nombre de la Panadería:</label>
+                <input type="text" id="cfg-brand-name" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Eslogan:</label>
+                <input type="text" id="cfg-brand-slogan" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl">
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Título Principal de Portada:</label>
+              <input type="text" id="cfg-hero-title" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl">
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Descripción de Portada:</label>
+              <textarea id="cfg-hero-subtitle" rows="2" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl"></textarea>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Descripción de "Especiales":</label>
+              <textarea id="cfg-specials-subtitle" rows="2" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl"></textarea>
+            </div>
+            <button type="button" onclick="saveSiteTextsFromPhone()" class="w-full py-2.5 bg-[#E2A740] hover:bg-[#D49826] text-[#2D1B10] text-xs font-bold rounded-xl shadow transition">
+              ✨ Actualizar Textos de la Página
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-3 border-t border-[#E8DFC8] mt-3 flex justify-end shrink-0">
+        <button onclick="toggleAdminModal()" class="px-5 py-2.5 bg-[#2D1B10] text-white text-xs font-bold rounded-xl hover:bg-black transition">
+          Guardar y Cerrar Panel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-[#2D1B10] text-[#C4B7AA] py-6 text-center text-xs mt-12 flex flex-col items-center gap-2">
+    <p>© 2026 Panadería Jireh. Calidad, frescura y tradición.</p>
+    <button onclick="openAdminPrompt()" class="text-[11px] text-[#A69688] hover:text-[#FAF7F2] underline transition">
+      ⚙️ Acceso Administrador (Calendario, Cupos y Disponibilidad)
+    </button>
+  </footer>
+
+  <!-- ================= LÓGICA JAVASCRIPT ================= -->
+  <script>
+    // 0. SUCURSALES / LOCALES (EDITABLES DESDE EL PANEL)
+    const defaultBranches = [
+      {
+        id: "central",
+        name: "Local Central - Panadería Jireh",
+        address: "Ubicación Principal (Casa Matriz)",
+        hours: "Lunes a Domingo: 5:30 AM – 8:00 PM",
+        hotHours: "Salidas calientes: Mañanas 6:00 AM | Tardes 1:00 PM",
+        phone: "50200000000",
+        mapsUrl: "https://maps.google.com"
+      },
+      {
+        id: "sucursal2",
+        name: "Local 2 - Sucursal Jireh",
+        address: "Segunda Sucursal / Punto de Venta",
+        hours: "Lunes a Domingo: 6:00 AM – 7:30 PM",
+        hotHours: "Salidas calientes: Mañanas 6:00 AM | Tardes 1:00 PM",
+        phone: "50200000000",
+        mapsUrl: "https://maps.google.com"
+      }
+    ];
+
+    let branches = JSON.parse(localStorage.getItem('jireh_branches_v3')) || defaultBranches;
+
+    // 1. TUS PRODUCTOS EXACTOS
+    const defaultProducts = [
+      { id: 1, name: "Fila de Francés", price: 3.00, desc: "Tradicional fila de pan francés", cat: "sal", isSpecial: false, image: "" },
+      { id: 2, name: "Pirujo Pequeño", price: 0.75, desc: "pan neutro, ideal pararealzar el sabor de ", cat: "sal", isSpecial: false, image: "" },
+      { id: 3, name: "Pirujo Grande", price: 2.50, desc: "Ideal para el desayuno o la cena", cat: "sal", isSpecial: false, image: "" },
+      { id: 4, name: "Baguette", price: 4.00, desc: "Hogaza larga estilo rústico", cat: "sal", isSpecial: false, image: "" },
+      { id: 5, name: "Pan Integral", price: 2.00, desc: "Elaborado con harina integral indicado para una dieta saludable", cat: "sal", isSpecial: false, image: "" },
+      { id: 6, name: "Pan Sándwich", price: 15.00, desc: "Bolsa de pan de molde suave y duradero", cat: "sal", isSpecial: false, variants: ["Blanco", "Integral"], image: "" },
+      { id: 7, name: "Pan Hamburguesa", price: 2.00, desc: "Bollo esponjoso con ajonjolí, con un dulzor sutil", cat: "sal", isSpecial: false, image: "" },
+      { id: 8, name: "Pan Dulce Tradicional", price: 1.00, desc: "2 unidades por Q1.00", cat: "dulce", isSpecial: false, image: "" },
+      { id: 9, name: "Pan Tostado", price: 1.00, desc: "2 unidades por Q1.00", cat: "dulce", isSpecial: false, image: "" },
+      { id: 10, name: "Cubilete", price: 1.00, desc: "Bizcochito tradicional esponjoso", cat: "dulce", isSpecial: false, image: "" },
+      { id: 11, name: "Shecas", price: 4.00, desc: "Especialidad tradicional (2 por Q6.00)", cat: "dulce", isSpecial: true, badge: "Oferta 2 x Q6", image: "" },
+      { id: 12, name: "Pan Galleta (Unidad)", price: 2.00, desc: "Toque dulce y tostado", cat: "dulce", isSpecial: false, image: "" },
+      { id: 13, name: "Fila de Pan Galleta", price: 10.00, desc: "Presentación completa en tira", cat: "dulce", isSpecial: false, image: "" },
+      { id: 14, name: "Campechana", price: 4.00, desc: "Dulsor y tostado", cat: "dulce", isSpecial: false, image: "" },
+      { id: 15, name: "Paquete de Champurradas", price: 8.00, desc: "Champurradas con un toque especial", cat: "dulce", isSpecial: false, variants: ["Especial", "Integral"], image: "" },
+      { id: 16, name: "Volován de Carne", price: 10.00, desc: "Hojaldre crujiente relleno de carne sazonada", cat: "especiales", isSpecial: true, badge: "Favorito de la Casa", image: "" },
+      { id: 17, name: "Pan de Manteca Grande", price: 4.00, desc: "Receta tradicional de manteca", cat: "especiales", isSpecial: true, badge: "Tradicional", image: "" },
+      { id: 18, name: "Pan Grande de Queso", price: 5.00, desc: "Toque artesanal con queso", cat: "especiales", isSpecial: true, badge: "Horneado con Queso", image: "" },
+      { id: 19, name: "Pañuelo", price: 8.00, desc: "Hojaldre dulce y suave", cat: "postres", isSpecial: true, badge: "Hojaldre Dulce", image: "" },
+      { id: 20, name: "Porción Pastel Golden", price: 8.00, desc: "Rebanada individual de la receta insignia", cat: "postres", isSpecial: true, badge: "Pastelería", image: "" },
+      { id: 21, name: "Pastel Golden Entero", price: 80.00, desc: "Para celebraciones familiares y cumpleaños", cat: "postres", isSpecial: true, badge: "Pastel Festivo", image: "" },
+      { id: 22, name: "Chocolate Artesanal", price: 35.00, desc: "Tableta aromática para preparar chocolate de taza", cat: "especiales", isSpecial: true, badge: "Para Acompañar", image: "" },
+      
+      // PRODUCTOS DE TEMPORADA
+      { id: 24, name: "Pan de Muerto", price: 6.00, desc: "Receta artesanal con tradición", cat: "dulce", isSpecial: true, seasonal: true, badge: "Especial Octubre", image: "" },
+      { id: 25, name: "Rosca de Reyes", price: 45.00, desc: "Perfecto para compartir en familia", cat: "dulce", isSpecial: true, seasonal: true, badge: "Especial Enero", image: "" },
+      { id: 26, name: "Torta navideña", price: 45.00, desc: "Torta tradicionalcon un toque de queso y pasas ideal para compartir en familia", cat: "dulce", isSpecial: true, seasonal: true, badge: "Especial Diciembre", image: "" },
+      { id: 27, name: "Pirujo Navideño Grande", price: 45.00, desc: "Para compartir en familia y todo tu lindo hogar", cat: "sal", isSpecial: true, seasonal: true, badge: "Especial Diciembre", image: "" },
+      { id: 28, name: "Magdalena Navideña", price: 3.00, desc: "Receta tradicional con un sabor a naranja", cat: "dulce", isSpecial: true, seasonal: true, badge: "Especial Diciembre", image: "" }
+    ];
+
+    let products = JSON.parse(localStorage.getItem('jireh_products_v3')) || defaultProducts;
+
+    const defaultSiteSettings = {
+      topBanner: "🥖 ¡Horneadas del día! 🥖",
+      brandName: "Panadería Jireh",
+      brandSlogan: "Tradición en cada bocado",
+      heroTitle: "El aroma a pan recién horneado",
+      heroSubtitle: "Explora nuestro catálogo completo de pan de diario, pan dulce tradicional y repostería casera.",
+      specialsSubtitle: "Una variedad irresistible que reúne lo mejor de nuestro horno. Calidad diaria e ingredientes seleccionados para acompañar tus mejores momentos."
+    };
+
+    let siteSettings = JSON.parse(localStorage.getItem('jireh_siteSettings_v3')) || defaultSiteSettings;
+
+    const sectionDefinitions = {
+      menu: { id: "menu", label: "Menú" },
+      especiales: { id: "especiales", label: "⭐ Especiales" },
+      calendario: { id: "calendario", label: "📅 Calendario" },
+      rastreo: { id: "rastreo", label: "🔍 Mi Pedido" },
+      ubicacion: { id: "ubicacion", label: "📍Ubicación" }
+    };
+
+    let sectionOrder = JSON.parse(localStorage.getItem('jireh_sectionOrder_v3')) || ["menu", "especiales", "calendario", "rastreo", "ubicacion"];
+
+    const categories = [
+      { id: "todos", label: "Todos los panes" },
+      { id: "sal", label: "Pan de Sal & Diario" },
+      { id: "dulce", label: "Pan Dulce Tradicional" },
+      { id: "especiales", label: "Especiales del Horno" },
+      { id: "postres", label: "Pastelería & Repostería" }
+    ];
+
+    // DÍAS FESTIVOS Y EVENTOS DEL CALENDARIO CON ÍCONOS TEMÁTICOS
+    const defaultEvents = [
+      { id: 101, date: "2026-11-01", title: "Día de Todos los Santos - Pan de Muerto", time: "Todo el día", icon: "🌼" },
+      { id: 102, date: "2026-12-24", title: "Nochebuena - Torta y Pirujo Navideño", time: "Desde 6:00 AM", icon: "🧦" },
+      { id: 103, date: "2026-12-25", title: "Navidad - Horneada Festiva", time: "7:00 AM – 6:00 PM", icon: "🍬" },
+      { id: 104, date: "2026-12-31", title: "Fin de Año - Baguettes y Pasteles", time: "Desde 6:00 AM", icon: "🎄" },
+      { id: 105, date: "2027-01-06", title: "Día de Reyes - Rosca Tradicional", time: "Todo el día", icon: "👑" }
+    ];
+
+    let specialDates = JSON.parse(localStorage.getItem('jireh_specialDates_v3')) || defaultEvents;
+    let defaultDailyLimit = parseInt(localStorage.getItem('jireh_defaultLimit')) || 30;
+    let dateBookings = JSON.parse(localStorage.getItem('jireh_dateBookings')) || {};
+    let outOfStock = JSON.parse(localStorage.getItem('jireh_outOfStock')) || {};
+    let isHighDemand = JSON.parse(localStorage.getItem('jireh_highDemand')) || false;
+    let hiddenProducts = JSON.parse(localStorage.getItem('jireh_hiddenProducts')) || { 24: true, 25: true, 26: true, 27: true, 28: true };
+    let customerOrders = JSON.parse(localStorage.getItem('jireh_customerOrders_v3')) || [];
+
+    let currentCategory = "todos";
+    let cart = [];
+    const selectedVariants = { 6: "Blanco", 15: "Especial" };
+
+    let viewDate = new Date();
+    let selectedDateStr = formatDateISO(new Date());
+    let tempProductImageBase64 = "";
+
+    function formatDateISO(d) {
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function applySiteCustomization() {
+      document.getElementById("ui-top-banner").innerText = siteSettings.topBanner;
+      document.getElementById("ui-brand-name").innerText = siteSettings.brandName;
+      document.getElementById("ui-brand-slogan").innerText = siteSettings.brandSlogan;
+      document.getElementById("ui-hero-title").innerText = siteSettings.heroTitle;
+      document.getElementById("ui-hero-subtitle").innerText = siteSettings.heroSubtitle;
+      document.getElementById("ui-specials-subtitle").innerText = siteSettings.specialsSubtitle;
+
+      const navContainer = document.getElementById("main-nav-container");
+      navContainer.innerHTML = sectionOrder.map((secId, idx) => {
+        const sec = sectionDefinitions[secId];
+        return `
+          <button onclick="switchTab('${sec.id}')" id="btn-tab-${sec.id}" class="nav-btn ${idx === 0 ? 'active' : ''} px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition text-[#635246] hover:text-[#2D1B10] whitespace-nowrap">
+            ${sec.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function initBranchesUI() {
+      const optionsHtml = branches.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+      document.getElementById("order-branch").innerHTML = optionsHtml;
+      document.getElementById("cart-branch").innerHTML = optionsHtml;
+      document.getElementById("admin-branch-filter").innerHTML = `<option value="todas">Todos los Locales</option>` + optionsHtml;
+
+      const container = document.getElementById("branches-cards-container");
+      if (branches.length === 0) {
+        container.innerHTML = `<p class="text-center text-sm text-[#635246] col-span-2 py-8">No hay ubicaciones registradas aún.</p>`;
+        return;
+      }
+
+      container.innerHTML = branches.map(b => `
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8DFC8] shadow-sm flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#B37B24] bg-[#FBF4E8] px-3 py-1 rounded-full">Sucursal Activa</span>
+              <span class="text-xl">🥖</span>
+            </div>
+            <div>
+              <h3 class="font-serif-title text-xl font-bold text-[#2D1B10]">${b.name}</h3>
+              <p class="text-sm text-[#635246] mt-1">${b.address}</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-[#2D1B10] text-xs uppercase tracking-wider mb-1">Horario de Atención</h4>
+              <p class="text-sm text-[#635246]">${b.hours}</p>
+              ${b.hotHours ? `<p class="text-xs text-[#B37B24] font-medium mt-1">${b.hotHours}</p>` : ''}
+            </div>
+          </div>
+          <div class="pt-3 border-t border-[#F2ECE1] flex flex-wrap gap-3">
+            ${b.mapsUrl ? `
+              <a href="${b.mapsUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-[#2D1B10] text-white text-xs font-bold rounded-full hover:bg-black transition inline-flex items-center gap-2">
+                <span>📍 Abrir en Google Maps</span>
+              </a>
+            ` : `<span class="text-xs text-[#8A796E] italic">Enlace de mapa pendiente</span>`}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getBranchName(branchId) {
+      const b = branches.find(x => x.id === branchId);
+      return b ? b.name : "Local Principal";
+    }
+
+    // ================= PEDIDOS POR NOMBRE Y PAPELITO OPCIONAL =================
+    function createOrderRecord({ customerName, branchId, type, pickupDate, pickupTime, itemsSummary, totalAmount }) {
+      const newOrder = {
+        id: "ORD-" + Date.now(),
+        customerName: customerName.trim(),
+        branchId,
+        branchName: getBranchName(branchId),
+        type,
+        pickupDate,
+        pickupTime,
+        itemsSummary,
+        totalAmount,
+        status: "pendiente",
+        depositPaid: 0,
+        ticketNumber: "",
+        createdAt: new Date().toLocaleString()
+      };
+
+      customerOrders.unshift(newOrder);
+      localStorage.setItem('jireh_customerOrders_v3', JSON.stringify(customerOrders));
+      return newOrder;
+    }
+
+    function searchOrderByQuery(e) {
+      if (e) e.preventDefault();
+      const query = document.getElementById("track-order-input").value.trim();
+      renderOrderTrackingResults(query);
+    }
+
+    function renderOrderTrackingResults(query) {
+      const container = document.getElementById("track-result-container");
+      if (!query) return;
+
+      const normalized = query.toLowerCase();
+      const matches = customerOrders.filter(o => 
+        o.customerName.toLowerCase().includes(normalized) || 
+        (o.ticketNumber && o.ticketNumber !== "0" && o.ticketNumber.toLowerCase() === normalized)
+      );
+
+      if (matches.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white p-6 rounded-3xl border border-red-200 text-center">
+            <p class="text-sm font-bold text-[#A33B26]">No encontramos ningún pedido a nombre de "${query}".</p>
+            <p class="text-xs text-[#635246] mt-1">Verifica que el nombre esté escrito igual a como realizaste tu encargo.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = matches.map(order => {
+        let statusBanner = "";
+        let step1 = "bg-[#2D1B10] text-white";
+        let step2 = "bg-gray-200 text-gray-500";
+        let step3 = "bg-gray-200 text-gray-500";
+
+        const hasTicket = order.ticketNumber && order.ticketNumber !== "0";
+        const ticketText = hasTicket ? ` • Papelito / Correlativo: <strong>#${order.ticketNumber}</strong>` : "";
+
+        if (order.status === "pendiente") {
+          statusBanner = `
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900">
+              <p class="font-bold text-sm">⏳ Estado: Pendiente de Confirmación / Anticipo</p>
+              <p class="text-xs mt-1">Tu orden está registrada en <strong>${order.branchName}</strong>. Si tu encargo requiere anticipo, acércate al local para apartarlo.</p>
+            </div>
+          `;
+        } else if (order.status === "apartado") {
+          step2 = "bg-[#E2A740] text-[#2D1B10]";
+          statusBanner = `
+            <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-blue-900">
+              <p class="font-bold text-sm">✅ Estado: ¡Pedido Apartado y Confirmado!</p>
+              <p class="text-xs mt-1">Tu anticipo de <strong>Q${parseFloat(order.depositPaid).toFixed(2)}</strong> ya fue registrado en <strong>${order.branchName}</strong>${ticketText}.</p>
+            </div>
+          `;
+        } else if (order.status === "listo") {
+          step2 = "bg-[#E2A740] text-[#2D1B10]";
+          step3 = "bg-emerald-600 text-white";
+          statusBanner = `
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900">
+              <p class="font-bold text-base">🎉 ¡TU PEDIDO YA ESTÁ LISTO PARA RECOGER!</p>
+              <p class="text-xs mt-1">Puedes pasar a recoger tu pan recién horneado en <strong>${order.branchName}</strong> indicando tu nombre (<strong>${order.customerName}</strong>)${hasTicket ? ` y presentando tu papelito <strong>#${order.ticketNumber}</strong>` : ''}.</p>
+            </div>
+          `;
+        } else if (order.status === "entregado") {
+          step2 = "bg-[#E2A740] text-[#2D1B10]";
+          step3 = "bg-emerald-600 text-white";
+          statusBanner = `
+            <div class="p-4 rounded-2xl bg-gray-100 border border-gray-300 text-gray-800">
+              <p class="font-bold text-sm">🥖 Pedido Entregado</p>
+              <p class="text-xs mt-1">¡Gracias por preferir Panadería Jireh!</p>
+            </div>
+          `;
+        }
+
+        const pendingBalance = Math.max(0, order.totalAmount - (parseFloat(order.depositPaid) || 0));
+
+        return `
+          <div class="bg-white p-6 rounded-3xl border border-[#E8DFC8] shadow-md space-y-5">
+            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-[#F2ECE1] pb-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#B37B24]">Orden a nombre de</span>
+                <h3 class="font-serif-title text-2xl font-bold text-[#2D1B10]">${order.customerName}</h3>
+                ${hasTicket ? `<span class="inline-block mt-1 text-xs font-bold bg-[#FBF4E8] text-[#B37B24] border border-[#E2A740] px-2.5 py-0.5 rounded-lg">🎟️ Papelito #${order.ticketNumber}</span>` : ''}
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-bold bg-[#FAF7F2] border border-[#E8DFC8] px-3 py-1 rounded-full text-[#2D1B10] inline-block">
+                  📍 ${order.branchName}
+                </span>
+                <p class="text-[11px] text-[#635246] mt-1">Entrega: ${order.pickupDate} (${order.pickupTime})</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-bold">
+              <div class="p-2 rounded-xl ${step1}">1. Pendiente</div>
+              <div class="p-2 rounded-xl ${step2}">2. Apartado</div>
+              <div class="p-2 rounded-xl ${step3}">3. ¡Listo para Recoger!</div>
+            </div>
+
+            ${statusBanner}
+
+            <div class="bg-[#FAF7F2] p-4 rounded-2xl border border-[#E8DFC8] space-y-2 text-xs">
+              <p class="font-bold text-[#2D1B10] uppercase">Detalle de tu Pan:</p>
+              <p class="text-[#635246] whitespace-pre-line">${order.itemsSummary}</p>
+              ${order.totalAmount > 0 ? `
+                <div class="pt-2 border-t border-[#E8DFC8] flex justify-between items-center font-bold text-sm text-[#2D1B10]">
+                  <span>Total: Q${order.totalAmount.toFixed(2)}</span>
+                  ${order.depositPaid > 0 ? `<span class="text-emerald-700">Anticipo: Q${parseFloat(order.depositPaid).toFixed(2)} | Saldo: Q${pendingBalance.toFixed(2)}</span>` : ''}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ================= CALENDARIO EXCLUSIVO DE DÍAS FESTIVOS Y EVENTOS =================
+    function renderVisualCalendar() {
+      const year = viewDate.getFullYear();
+      const month = viewDate.getMonth();
+      const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+      
+      document.getElementById("calendar-month-year").innerText = `${monthNames[month]} ${year}`;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const startOffset = firstDay === 0 ? 6 : firstDay - 1;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      const grid = document.getElementById("calendar-days-grid");
+      let html = "";
+
+      for (let i = 0; i < startOffset; i++) {
+        html += `<div class="h-14 sm:h-16"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const currentStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const eventObj = specialDates.find(e => e.date === currentStr);
+        const isSelected = currentStr === selectedDateStr;
+
+        let boxClasses = "h-14 sm:h-16 rounded-2xl flex flex-col items-center justify-center transition relative border ";
+        if (isSelected) {
+          boxClasses += "bg-[#2D1B10] text-white border-[#2D1B10] shadow-md scale-105";
+        } else if (eventObj) {
+          boxClasses += "bg-[#FBF4E8] text-[#2D1B10] border-2 border-[#E2A740] font-bold shadow-sm hover:bg-[#E2A740]/30";
+        } else {
+          boxClasses += "bg-white/70 hover:bg-white text-[#2D1B10] border-transparent";
+        }
+
+        html += `
+          <button type="button" onclick="selectHolidayDate('${currentStr}')" class="${boxClasses}">
+            <span class="text-xs sm:text-sm font-bold leading-none">${day}</span>
+            ${eventObj ? `<span class="text-base sm:text-lg leading-none mt-1">${eventObj.icon || '🎄'}</span>` : ''}
+          </button>
+        `;
+      }
+
+      grid.innerHTML = html;
+      updateHolidayHighlightBox();
+    }
+
+    function changeMonth(delta) {
+      viewDate.setMonth(viewDate.getMonth() + delta);
+      renderVisualCalendar();
+    }
+
+    function selectHolidayDate(dateStr) {
+      selectedDateStr = dateStr;
+      renderVisualCalendar();
+    }
+
+    function updateHolidayHighlightBox() {
+      const box = document.getElementById("selected-event-highlight");
+      const evt = specialDates.find(e => e.date === selectedDateStr);
+
+      if (!evt) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-[#FBF4E8] border border-[#E2A740] flex items-center justify-center text-3xl shrink-0">
+            ${evt.icon || '🎄'}
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#B37B24]">Fecha Especial Seleccionada • ${evt.date}</span>
+            <h4 class="font-serif-title font-bold text-lg text-[#2D1B10]">${evt.title}</h4>
+            <p class="text-xs text-[#635246] mt-0.5">${evt.time}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCalendarEvents() {
+      const container = document.getElementById("events-list");
+      if (specialDates.length === 0) {
+        container.innerHTML = `<p class="text-xs text-[#635246]">No hay días festivos programados aún.</p>`;
+        return;
+      }
+
+      container.innerHTML = specialDates.map(evt => {
+        return `
+          <div onclick="jumpToEventDate('${evt.date}')" class="cursor-pointer bg-white p-3.5 rounded-2xl border border-[#E8DFC8] hover:border-[#E2A740] flex items-center gap-3.5 shadow-sm transition">
+            <div class="w-12 h-12 rounded-2xl bg-[#FBF4E8] border border-[#E2A740]/40 text-2xl flex items-center justify-center shrink-0">
+              ${evt.icon || '🎄'}
+            </div>
+            <div class="flex-grow min-w-0">
+              <h4 class="font-bold text-sm text-[#2D1B10] truncate">${evt.title}</h4>
+              <p class="text-xs text-[#635246]">${evt.date} • ${evt.time}</p>
+            </div>
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#FAF7F2] text-[#B37B24] border border-[#E8DFC8]">
+              Ver día
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function jumpToEventDate(dateStr) {
+      selectedDateStr = dateStr;
+      const parts = dateStr.split('-');
+      viewDate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, 1);
+      renderVisualCalendar();
+    }
+
+    // ================= CUPOS Y ENCARGOS EN "MI PEDIDO" =================
+    function getDateStatus(dateStr) {
+      const record = dateBookings[dateStr] || { count: 0, customLimit: null, closed: false };
+      const limit = record.customLimit !== null ? record.customLimit : defaultDailyLimit;
+      const isFull = record.closed || record.count >= limit;
+      return {
+        count: record.count,
+        limit: limit,
+        isFull: isFull,
+        remaining: Math.max(0, limit - record.count)
+      };
+    }
+
+    function onOrderDateChange(val) {
+      if (!val) return;
+      updateOrderDateCapacityBox(val);
+    }
+
+    function updateOrderDateCapacityBox(dateStr) {
+      const label = document.getElementById("selected-date-label");
+      const statusBadge = document.getElementById("selected-date-status");
+      const detail = document.getElementById("selected-date-detail");
+      const submitBtn = document.getElementById("calendar-submit-btn");
+
+      label.innerText = dateStr;
+      const st = getDateStatus(dateStr);
+
+      if (st.isFull) {
+        statusBadge.innerText = "Cupo Lleno";
+        statusBadge.className = "px-2 py-0.5 rounded-full bg-red-100 text-[#A33B26] text-[10px] font-bold";
+        detail.innerText = `Se alcanzó el límite de encargos (${st.count}/${st.limit}) para este día.`;
+        submitBtn.disabled = true;
+        submitBtn.classList.add("opacity-50", "cursor-not-allowed");
+        submitBtn.innerText = "Fecha Cerrada por Cupo Lleno";
+      } else {
+        statusBadge.innerText = "Disponible";
+        statusBadge.className = "px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold";
+        detail.innerText = `Cupo disponible: ${st.remaining} lugares restantes (${st.count} de ${st.limit} reservados).`;
+        submitBtn.disabled = false;
+        submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
+        submitBtn.innerText = "Registrar Encargo y Enviar";
+      }
+    }
+
+    function handleScheduledOrder(e) {
+      e.preventDefault();
+      if (isHighDemand) {
+        alert("Por el momento no estamos recibiendo más encargos por alta demanda de pedidos para no saturarnos. Agradecemos su comprensión.");
+        return;
+      }
+
+      const branchId = document.getElementById("order-branch").value;
+      const date = document.getElementById("order-date").value;
+      const qty = parseInt(document.getElementById("order-qty").value) || 1;
+      const name = document.getElementById("order-name").value.trim();
+      const time = document.getElementById("order-time").value;
+      const notes = document.getElementById("order-notes").value.trim();
+
+      const st = getDateStatus(date);
+
+      if (st.isFull) {
+        alert("Lo sentimos, el cupo de pedidos para esta fecha ya se completó. Por favor elige otro día.");
+        return;
+      }
+
+      if (!dateBookings[date]) {
+        dateBookings[date] = { count: 0, customLimit: null, closed: false };
+      }
+      dateBookings[date].count += qty;
+
+      const newCount = dateBookings[date].count;
+      let limitAlertMsg = "";
+
+      if (newCount >= st.limit) {
+        dateBookings[date].closed = true;
+        const excess = newCount - st.limit;
+        limitAlertMsg = excess > 0
+          ? `\n¡Pedido aceptado! Con tu encargo se completó el límite del día (excediendo por ${excess} unidades de tolerancia). Esta fecha queda cerrada para nuevos pedidos.`
+          : `\n¡Pedido aceptado! Con tu encargo se completó el cupo máximo de esta fecha.`;
+      }
+
+      localStorage.setItem('jireh_dateBookings', JSON.stringify(dateBookings));
+      updateOrderDateCapacityBox(date);
+
+      const createdOrder = createOrderRecord({
+        customerName: name,
+        branchId: branchId,
+        type: "Encargo Programado",
+        pickupDate: date,
+        pickupTime: time,
+        itemsSummary: `${qty} unidades/filas — ${notes}`,
+        totalAmount: 0
+      });
+
+      alert(`✅ ¡Encargo Registrado!\n\nA nombre de: ${createdOrder.customerName}\nLocal de recogida: ${createdOrder.branchName}\nPuedes ver su estado aquí mismo escribiendo tu nombre.${limitAlertMsg}`);
+
+      document.getElementById("track-order-input").value = createdOrder.customerName;
+      renderOrderTrackingResults(createdOrder.customerName);
+
+      const branchObj = branches.find(b => b.id === branchId) || branches[0];
+      let msg = `¡Hola Panadería Jireh! Quisiera apartar un encargo especial:%0A%0A`;
+      msg += `👤 *Nombre:* ${encodeURIComponent(name)}%0A`;
+      msg += `📍 *Local de Recogida:* ${encodeURIComponent(createdOrder.branchName)}%0A`;
+      msg += `📅 *Fecha:* ${encodeURIComponent(date)}%0A`;
+      msg += `⏰ *Hora estimada:* ${encodeURIComponent(time)}%0A`;
+      msg += `🥖 *Cantidad estimada:* ${qty} unidades/filas%0A`;
+      msg += `📝 *Detalle del pedido:*%0A${encodeURIComponent(notes)}`;
+
+      window.open(`https://wa.me/${branchObj.phone}?text=${msg}`, "_blank");
+    }
+
+    // ================= NAVEGACIÓN Y CATÁLOGO CON IMÁGENES =================
+    function setVariant(productId, variantName) {
+      selectedVariants[productId] = variantName;
+      renderProducts();
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-view').forEach(view => view.classList.add('hidden'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      const targetView = document.getElementById(`view-${tabName}`);
+      const targetBtn = document.getElementById(`btn-tab-${tabName}`);
+      
+      if (targetView) targetView.classList.remove('hidden');
+      if (targetBtn) targetBtn.classList.add('active');
+
+      if (tabName === 'calendario') {
+        renderVisualCalendar();
+        renderCalendarEvents();
+      }
+      if (tabName === 'rastreo') {
+        updateOrderDateCapacityBox(document.getElementById("order-date").value);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCategories() {
+      const container = document.getElementById("category-filters");
+      container.innerHTML = categories.map(cat => `
+        <button onclick="setCategory('${cat.id}')" class="px-4 py-2 rounded-full text-xs md:text-sm font-semibold whitespace-nowrap transition ${currentCategory === cat.id ? 'bg-[#2D1B10] text-[#FAF7F2]' : 'bg-[#EFE8DC] text-[#635246] hover:bg-[#E5DBCB]'}">
+          ${cat.label}
+        </button>
+      `).join('');
+    }
+
+    function setCategory(catId) {
+      currentCategory = catId;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const visible = products.filter(p => !hiddenProducts[p.id]);
+      const filtered = currentCategory === "todos" ? visible : visible.filter(p => p.cat === currentCategory);
+
+      grid.innerHTML = filtered.map(prod => {
+        const isSoldOut = !!outOfStock[prod.id];
+        const variantButtons = prod.variants ? `
+          <div class="flex items-center gap-1.5 mt-2 mb-3">
+            <span class="text-[11px] font-bold text-[#635246]">TIPO:</span>
+            ${prod.variants.map(v => `
+              <button type="button" ${isSoldOut ? 'disabled' : ''} onclick="setVariant(${prod.id}, '${v}')" class="px-2.5 py-0.5 text-xs font-semibold rounded-lg border transition ${ (selectedVariants[prod.id] || prod.variants[0]) === v ? 'bg-[#2D1B10] text-[#FAF7F2] border-[#2D1B10]' : 'bg-[#FAF7F2] text-[#635246] border-[#E8DFC8]' }">
+                ${v}
+              </button>
+            `).join('')}
+          </div>
+        ` : '';
+
+        const imageBlock = prod.image ? `
+          <div class="mb-3 -mx-2 -mt-2 overflow-hidden rounded-xl border border-[#F2ECE1] bg-[#FAF7F2]">
+            <img src="${prod.image}" alt="${prod.name}" class="w-full h-44 object-cover ${isSoldOut ? 'grayscale opacity-60' : ''}">
+          </div>
+        ` : '';
+
+        return `
+          <div class="bg-white rounded-2xl p-5 border ${isSoldOut ? 'border-gray-200 opacity-75' : 'border-[#E8DFC8]'} flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              ${imageBlock}
+              <div class="flex justify-between items-start gap-2">
+                <h3 class="font-serif-title font-bold text-lg ${isSoldOut ? 'text-gray-500 line-through' : 'text-[#2D1B10]'}">${prod.name}</h3>
+                ${isSoldOut 
+                  ? `<span class="text-xs bg-red-100 text-[#A33B26] font-bold px-2.5 py-1 rounded-full uppercase">Agotado</span>` 
+                  : `<span class="text-xs ${prod.seasonal ? 'bg-amber-100 text-[#B37B24]' : 'bg-[#FBF4E8] text-[#B37B24]'} font-bold px-2.5 py-1 rounded-full uppercase">${prod.seasonal ? 'Temporada' : 'Artesanal'}</span>`
+                }
+              </div>
+              <p class="text-xs text-[#635246] mt-2 mb-2 leading-relaxed">${prod.desc}</p>
+              ${variantButtons}
+            </div>
+            ${isSoldOut ? `
+              <div class="mt-3 pt-3 border-t border-gray-100 text-center">
+                <p class="text-xs font-bold text-[#A33B26]">Agotado por hoy. ¡Gracias por preferirnos!</p>
+              </div>
+            ` : `
+              <div class="flex items-center justify-between pt-3 border-t border-[#F2ECE1]">
+                <span class="font-serif-title font-bold text-xl text-[#2D1B10]">Q${prod.price.toFixed(2)}</span>
+                <button onclick="addToCart(${prod.id})" class="w-10 h-10 rounded-full bg-[#E2A740] hover:bg-[#D49826] text-[#2D1B10] font-bold text-xl flex items-center justify-center transition shadow-sm" title="Agregar a la charola">+</button>
+              </div>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderEspeciales() {
+      const container = document.getElementById("especiales-grid");
+      const especiales = products.filter(p => p.isSpecial && !hiddenProducts[p.id]);
+
+      container.innerHTML = especiales.map(item => {
+        const isSoldOut = !!outOfStock[item.id];
+        const imageBlock = item.image ? `
+          <div class="mb-4 overflow-hidden rounded-2xl border border-[#F2ECE1] bg-[#FAF7F2]">
+            <img src="${item.image}" alt="${item.name}" class="w-full h-52 object-cover ${isSoldOut ? 'grayscale opacity-60' : ''}">
+          </div>
+        ` : '';
+
+        return `
+          <div class="bg-white p-6 rounded-3xl border ${isSoldOut ? 'border-gray-200 opacity-75' : 'border-[#E8DFC8]'} flex flex-col justify-between hover:shadow-lg transition">
+            <div>
+              ${imageBlock}
+              <div class="flex justify-between items-start mb-2">
+                <span class="text-[11px] font-bold tracking-wider uppercase ${isSoldOut ? 'bg-red-100 text-[#A33B26]' : 'text-[#B37B24] bg-[#FBF4E8]'} px-3 py-1 rounded-full">
+                  ${isSoldOut ? 'Agotado por hoy' : (item.badge || 'Especial')}
+                </span>
+                <span class="font-serif-title font-bold text-2xl ${isSoldOut ? 'text-gray-400' : 'text-[#2D1B10]'}">Q${item.price.toFixed(2)}</span>
+              </div>
+              <h3 class="font-serif-title font-bold text-xl ${isSoldOut ? 'text-gray-500 line-through' : 'text-[#2D1B10]'} mt-2">${item.name}</h3>
+              <p class="text-sm text-[#635246] mt-2 leading-relaxed">${item.desc}</p>
+            </div>
+            ${isSoldOut ? `
+              <div class="mt-6 pt-4 border-t border-gray-100 text-center">
+                <p class="text-xs font-bold text-[#A33B26]">Hemos agotado este producto por hoy. Gracias por preferirnos.</p>
+              </div>
+            ` : `
+              <div class="mt-6 pt-4 border-t border-[#F2ECE1] flex items-center justify-between">
+                <span class="text-xs text-[#8A796E]">Hornada con dedicación artesanal</span>
+                <button onclick="addToCart(${item.id})" class="bg-[#E2A740] hover:bg-[#D49826] text-[#2D1B10] px-4 py-2 rounded-full font-bold text-sm transition flex items-center gap-2 shadow-sm">
+                  <span>+ Agregar</span>
+                </button>
+              </div>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ================= CARRITO =================
+    function addToCart(productId) {
+      if (outOfStock[productId]) {
+        alert("Este producto se encuentra agotado por el momento.");
+        return;
+      }
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const variant = product.variants ? (selectedVariants[productId] || product.variants[0]) : null;
+      const cartKey = variant ? `${product.id}-${variant}` : `${product.id}`;
+      const displayName = variant ? `${product.name} (${variant})` : product.name;
+
+      const item = cart.find(i => i.cartKey === cartKey);
+      if (item) {
+        item.qty += 1;
+      } else {
+        cart.push({ ...product, cartKey, displayName, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(cartKey, delta) {
+      const item = cart.find(i => i.cartKey === cartKey);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.cartKey !== cartKey);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById("cart-count");
+      const itemsEl = document.getElementById("cart-items");
+      const totalEl = document.getElementById("cart-total");
+
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      countEl.innerText = totalItems;
+      let totalPrice = 0;
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `<p class="text-center text-sm text-[#635246] py-10">Tu carrito está vacío.<br>Agrega panes con el botón (+).</p>`;
+      } else {
+        itemsEl.innerHTML = cart.map(item => {
+          let lineTotal = 0;
+          if (item.name === "Shecas") {
+            const pairs = Math.floor(item.qty / 2);
+            const singles = item.qty % 2;
+            lineTotal = (pairs * 6.00) + (singles * item.price);
+          } else {
+            lineTotal = item.qty * item.price;
+          }
+          totalPrice += lineTotal;
+
+          return `
+            <div class="bg-white p-3 rounded-xl border border-[#E8DFC8] flex items-center justify-between">
+              <div>
+                <p class="font-bold text-sm text-[#2D1B10]">${item.displayName || item.name}</p>
+                <p class="text-xs text-[#635246]">Q${lineTotal.toFixed(2)}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="changeQty('${item.cartKey}', -1)" class="w-7 h-7 rounded-lg bg-[#EFE8DC] font-bold text-sm">-</button>
+                <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+                <button onclick="changeQty('${item.cartKey}', 1)" class="w-7 h-7 rounded-lg bg-[#E2A740] font-bold text-sm">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      totalEl.innerText = `Q${totalPrice.toFixed(2)}`;
+    }
+
+    function toggleCart() {
+      document.getElementById("cart-drawer").classList.toggle("hidden");
+    }
+
+    function sendOrderWhatsApp() {
+      if (isHighDemand) {
+        alert("Por el momento no estamos recibiendo más encargos por alta demanda de pedidos para no saturarnos. Agradecemos su comprensión.");
+        return;
+      }
+      if (cart.length === 0) {
+        alert("Primero agrega productos a tu carrito.");
+        return;
+      }
+
+      const customerName = document.getElementById("cart-customer-name").value.trim();
+      if (!customerName) {
+        alert("Por favor escribe tu nombre arriba del botón para que puedas consultar tu pedido después.");
+        document.getElementById("cart-customer-name").focus();
+        return;
+      }
+      const branchId = document.getElementById("cart-branch").value;
+
+      let summaryLines = [];
+      let whatsappLines = "";
+      let total = 0;
+
+      cart.forEach(item => {
+        let sub = item.qty * item.price;
+        if (item.name === "Shecas") {
+          sub = (Math.floor(item.qty / 2) * 6.00) + ((item.qty % 2) * item.price);
+        }
+        total += sub;
+        const nameLabel = item.displayName || item.name;
+        summaryLines.push(`${item.qty}x ${nameLabel} (Q${sub.toFixed(2)})`);
+        whatsappLines += `• ${item.qty}x ${encodeURIComponent(nameLabel)} - Q${sub.toFixed(2)}%0A`;
+      });
+
+      const createdOrder = createOrderRecord({
+        customerName: customerName,
+        branchId: branchId,
+        type: "Pedido de Carrito",
+        pickupDate: formatDateISO(new Date()),
+        pickupTime: "Hoy",
+        itemsSummary: summaryLines.join("\n"),
+        totalAmount: total
+      });
+
+      cart = [];
+      updateCartUI();
+      toggleCart();
+
+      alert(`✅ ¡Pedido Confirmado!\n\nA nombre de: ${createdOrder.customerName}\nLocal de recogida: ${createdOrder.branchName}\nPuedes consultar su estado en "🔍 Mi Pedido" escribiendo tu nombre.`);
+
+      document.getElementById("track-order-input").value = createdOrder.customerName;
+      switchTab("rastreo");
+      renderOrderTrackingResults(createdOrder.customerName);
+
+      const branchObj = branches.find(b => b.id === branchId) || branches[0];
+      let msg = "¡Hola Panadería Jireh! Quiero encargar este pedido:%0A%0A";
+      msg += `👤 *Cliente:* ${encodeURIComponent(customerName)}%0A`;
+      msg += `📍 *Local de Recogida:* ${encodeURIComponent(createdOrder.branchName)}%0A%0A`;
+      msg += whatsappLines;
+      msg += `%0A*Total estimado: Q${total.toFixed(2)}*%0A%0A¿A qué hora podría pasar a recogerlo?`;
+
+      window.open(`https://wa.me/${branchObj.phone}?text=${msg}`, "_blank");
+    }
+
+    // ================= PANEL DE ADMINISTRACIÓN =================
+    function openAdminPrompt() {
+      const pass = prompt("Ingresa la contraseña de administración:");
+      if (pass === "jireh123") {
+        renderAdminModal();
+        toggleAdminModal();
+      } else if (pass !== null) {
+        alert("Contraseña incorrecta.");
+      }
+    }
+
+    function toggleAdminModal() {
+      document.getElementById("admin-modal").classList.toggle("hidden");
+    }
+
+    function switchAdminSubtab(tab) {
+      ['pedidos', 'recetas', 'cupos', 'diseno'].forEach(t => {
+        document.getElementById(`admin-subtab-${t}`).classList.add('hidden');
+        document.getElementById(`subtab-btn-${t}`).className = "px-3 py-2.5 rounded-xl text-xs font-bold bg-[#EFE8DC] text-[#2D1B10] text-center leading-tight transition";
+      });
+      document.getElementById(`admin-subtab-${tab}`).classList.remove('hidden');
+      document.getElementById(`subtab-btn-${tab}`).className = "px-3 py-2.5 rounded-xl text-xs font-bold bg-[#2D1B10] text-white text-center leading-tight transition";
+    }
+
+    function renderAdminModal() {
+      renderAdminOrders();
+      renderAdminProductsManager();
+      renderAdminDesignEditor();
+      renderAdminBranchesManager();
+
+      document.getElementById("toggle-demand").checked = isHighDemand;
+      document.getElementById("admin-default-limit").value = defaultDailyLimit;
+
+      const adminEventsEl = document.getElementById("admin-events-list");
+      adminEventsEl.innerHTML = specialDates.map(e => `
+        <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-[#E8DFC8] text-xs">
+          <span>${e.icon || '🎄'} <strong>${e.date}:</strong> ${e.title} (${e.time})</span>
+          <button type="button" onclick="deleteCalendarEvent(${e.id})" class="text-red-600 font-bold hover:underline">Eliminar</button>
+        </div>
+      `).join('');
+    }
+
+    // --- SUBIDA DE IMÁGENES Y EDICIÓN DE PRODUCTOS ---
+    function handleProductImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxWidth = 600;
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          tempProductImageBase64 = canvas.toDataURL("image/jpeg", 0.78);
+          document.getElementById("prod-image-url").value = "";
+          showProductImagePreview(tempProductImageBase64);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewProductImageUrl(url) {
+      const clean = url.trim();
+      if (clean) {
+        tempProductImageBase64 = clean;
+        showProductImagePreview(clean);
+      } else {
+        clearProductImage();
+      }
+    }
+
+    function showProductImagePreview(src) {
+      document.getElementById("prod-image-preview").src = src;
+      document.getElementById("prod-image-preview-box").classList.remove("hidden");
+      document.getElementById("remove-prod-img-btn").classList.remove("hidden");
+    }
+
+    function clearProductImage() {
+      tempProductImageBase64 = "";
+      document.getElementById("prod-image-file").value = "";
+      document.getElementById("prod-image-url").value = "";
+      document.getElementById("prod-image-preview").src = "";
+      document.getElementById("prod-image-preview-box").classList.add("hidden");
+      document.getElementById("remove-prod-img-btn").classList.add("hidden");
+    }
+
+    function renderAdminProductsManager() {
+      const container = document.getElementById("admin-products-list");
+      container.innerHTML = products.map((prod, idx) => {
+        const isSoldOut = !!outOfStock[prod.id];
+        const isHidden = !!hiddenProducts[prod.id];
+
+        return `
+          <div class="p-3 rounded-2xl border border-[#E8DFC8] bg-[#FAF7F2] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="flex flex-col gap-1 shrink-0">
+                <button type="button" onclick="moveProductOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-6 h-6 rounded bg-white border border-gray-300 text-[10px] font-bold disabled:opacity-30">▲</button>
+                <button type="button" onclick="moveProductOrder(${idx}, 1)" ${idx === products.length - 1 ? 'disabled' : ''} class="w-6 h-6 rounded bg-white border border-gray-300 text-[10px] font-bold disabled:opacity-30">▼</button>
+              </div>
+              ${prod.image ? `<img src="${prod.image}" class="w-11 h-11 rounded-xl object-cover border border-[#E8DFC8] shrink-0">` : `<div class="w-11 h-11 rounded-xl bg-white border border-[#E8DFC8] flex items-center justify-center text-lg shrink-0">🥖</div>`}
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-bold text-[#2D1B10]">${prod.name}</span>
+                  <span class="text-xs font-bold text-[#B37B24]">Q${prod.price.toFixed(2)}</span>
+                  ${prod.seasonal ? '<span class="text-[9px] bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded font-bold">Temporada</span>' : ''}
+                </div>
+                <p class="text-[11px] text-[#635246] line-clamp-1">${prod.desc}</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 ml-8 sm:ml-0">
+              <button type="button" onclick="loadProductToEdit(${prod.id})" class="px-3 py-1.5 rounded-lg bg-[#2D1B10] text-white text-[11px] font-bold">
+                ✏️ Editar
+              </button>
+              <button type="button" onclick="toggleSeasonalVisibility(${prod.id})" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${isHidden ? 'bg-gray-500 text-white' : 'bg-[#E2A740]/30 text-[#2D1B10]'}">
+                ${isHidden ? '🙈 Oculto' : '👁️ Visible'}
+              </button>
+              <button type="button" onclick="toggleProductStock(${prod.id})" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${isSoldOut ? 'bg-red-600 text-white' : 'bg-emerald-600 text-white'}">
+                ${isSoldOut ? 'Agotado' : 'En Stock'}
+              </button>
+              <button type="button" onclick="deleteProductFromPhone(${prod.id})" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 text-[11px] font-bold" title="Eliminar">
+                🗑️
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function moveProductOrder(index, direction) {
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= products.length) return;
+      const temp = products[index];
+      products[index] = products[targetIndex];
+      products[targetIndex] = temp;
+
+      localStorage.setItem('jireh_products_v3', JSON.stringify(products));
+      renderAdminProductsManager();
+      renderProducts();
+      renderEspeciales();
+    }
+
+    function loadProductToEdit(productId) {
+      const p = products.find(item => item.id === productId);
+      if (!p) return;
+
+      switchAdminSubtab('recetas');
+
+      document.getElementById("product-form-title").innerText = `✏️ Editando: ${p.name}`;
+      document.getElementById("cancel-edit-btn").classList.remove("hidden");
+      document.getElementById("save-prod-btn").innerText = "💾 Guardar Cambios en este Pan";
+
+      document.getElementById("edit-prod-id").value = p.id;
+      document.getElementById("prod-name").value = p.name;
+      document.getElementById("prod-price").value = p.price;
+      document.getElementById("prod-desc").value = p.desc;
+      document.getElementById("prod-cat").value = p.cat;
+      document.getElementById("prod-badge").value = p.badge || "";
+      document.getElementById("prod-is-special").checked = !!p.isSpecial;
+      document.getElementById("prod-is-seasonal").checked = !!p.seasonal;
+
+      if (p.image) {
+        tempProductImageBase64 = p.image;
+        document.getElementById("prod-image-url").value = p.image.startsWith("data:") ? "" : p.image;
+        showProductImagePreview(p.image);
+      } else {
+        clearProductImage();
+      }
+
+      const scrollContainer = document.getElementById("admin-modal-scroll");
+      scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+      const box = document.getElementById("product-editor-box");
+      box.classList.add("ring-4", "ring-[#E2A740]/50");
+      setTimeout(() => box.classList.remove("ring-4", "ring-[#E2A740]/50"), 1200);
+    }
+
+    function resetProductForm() {
+      document.getElementById("product-form-title").innerText = "➕ Agregar Nueva Receta / Pan al Menú";
+      document.getElementById("cancel-edit-btn").classList.add("hidden");
+      document.getElementById("save-prod-btn").innerText = "💾 Guardar y Publicar en la Página";
+
+      document.getElementById("edit-prod-id").value = "";
+      document.getElementById("prod-name").value = "";
+      document.getElementById("prod-price").value = "";
+      document.getElementById("prod-desc").value = "";
+      document.getElementById("prod-cat").value = "sal";
+      document.getElementById("prod-badge").value = "";
+      document.getElementById("prod-is-special").checked = false;
+      document.getElementById("prod-is-seasonal").checked = false;
+      clearProductImage();
+    }
+
+    function saveProductFromPhone() {
+      const editId = document.getElementById("edit-prod-id").value;
+      const name = document.getElementById("prod-name").value.trim();
+      const price = parseFloat(document.getElementById("prod-price").value);
+      const desc = document.getElementById("prod-desc").value.trim();
+      const cat = document.getElementById("prod-cat").value;
+      const badge = document.getElementById("prod-badge").value.trim();
+      const isSpecial = document.getElementById("prod-is-special").checked;
+      const seasonal = document.getElementById("prod-is-seasonal").checked;
+      const image = tempProductImageBase64;
+
+      if (!name || isNaN(price) || price < 0 || !desc) {
+        alert("Por favor completa el nombre, el precio en Quetzales y la descripción.");
+        return;
+      }
+
+      if (editId) {
+        const idx = products.findIndex(p => p.id === parseInt(editId));
+        if (idx !== -1) {
+          products[idx] = { ...products[idx], name, price, desc, cat, badge, isSpecial, seasonal, image };
+        }
+        alert(`✅ "${name}" actualizado correctamente.`);
+      } else {
+        const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+        products.unshift({
+          id: newId,
+          name,
+          price,
+          desc,
+          cat,
+          badge,
+          isSpecial,
+          seasonal,
+          image
+        });
+        alert(`🎉 ¡Nueva receta "${name}" agregada y publicada en tu menú!`);
+      }
+
+      try {
+        localStorage.setItem('jireh_products_v3', JSON.stringify(products));
+      } catch (err) {
+        alert("La imagen es muy pesada para la memoria local del navegador. Intenta con una foto más ligera.");
+      }
+
+      resetProductForm();
+      renderAdminProductsManager();
+      renderProducts();
+      renderEspeciales();
+    }
+
+    function deleteProductFromPhone(productId) {
+      if (!confirm("¿Seguro que deseas eliminar este producto del catálogo?")) return;
+      products = products.filter(p => p.id !== productId);
+      localStorage.setItem('jireh_products_v3', JSON.stringify(products));
+      renderAdminProductsManager();
+      renderProducts();
+      renderEspeciales();
+    }
+
+    // --- GESTIÓN DE PEDIDOS (PAPELITO OPCIONAL CON 0 Y SIN DUPLICADOS) ---
+    function renderAdminOrders() {
+      const filterBranch = document.getElementById("admin-branch-filter").value;
+      const listEl = document.getElementById("admin-orders-list");
+
+      const filteredOrders = filterBranch === "todas" 
+        ? customerOrders 
+        : customerOrders.filter(o => o.branchId === filterBranch);
+
+      if (filteredOrders.length === 0) {
+        listEl.innerHTML = `<p class="text-center text-xs text-[#635246] py-8">No hay pedidos registrados para este local todavía.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filteredOrders.map(order => {
+        const hasTicket = order.ticketNumber && order.ticketNumber !== "0";
+        let badgeClass = "bg-amber-100 text-amber-800";
+        let badgeText = "⏳ Pendiente";
+
+        if (order.status === "apartado") {
+          badgeClass = "bg-blue-100 text-blue-800";
+          badgeText = `✅ Apartado (Q${parseFloat(order.depositPaid).toFixed(2)}${hasTicket ? ` • Papelito #${order.ticketNumber}` : ''})`;
+        } else if (order.status === "listo") {
+          badgeClass = "bg-emerald-100 text-emerald-800";
+          badgeText = `🎉 Listo para Recoger${hasTicket ? ` (Papelito #${order.ticketNumber})` : ''}`;
+        } else if (order.status === "entregado") {
+          badgeClass = "bg-gray-200 text-gray-700";
+          badgeText = "🥖 Entregado";
+        }
+
+        return `
+          <div class="p-4 rounded-2xl border border-[#E8DFC8] bg-white space-y-3 shadow-sm">
+            <div class="flex flex-wrap justify-between items-start gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-serif-title font-bold text-base text-[#2D1B10]">${order.customerName}</span>
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${badgeClass}">${badgeText}</span>
+                </div>
+                <p class="text-xs text-[#B37B24] font-semibold mt-0.5">${order.branchName}</p>
+                <p class="text-[11px] text-[#635246]">Entrega: ${order.pickupDate} (${order.pickupTime}) • ${order.type}</p>
+              </div>
+              ${order.totalAmount > 0 ? `<span class="font-bold text-sm text-[#2D1B10]">Total: Q${order.totalAmount.toFixed(2)}</span>` : ''}
+            </div>
+
+            <div class="bg-[#FAF7F2] p-2.5 rounded-xl text-xs text-[#635246] whitespace-pre-line">${order.itemsSummary}</div>
+
+            <div class="pt-2 border-t border-[#F2ECE1] flex flex-wrap items-center justify-between gap-2">
+              ${order.status === "pendiente" ? `
+                <div class="flex flex-wrap items-center gap-1.5 w-full">
+                  <input type="number" id="dep-amount-${order.id}" placeholder="Anticipo Q (0 si no aplica)" step="0.01" class="w-40 text-xs px-2.5 py-1.5 border border-[#E8DFC8] rounded-lg">
+                  <input type="text" id="dep-ticket-${order.id}" placeholder="No. Papelito (o 0)" class="w-36 text-xs px-2.5 py-1.5 border border-[#E8DFC8] rounded-lg">
+                  <button onclick="processDeposit('${order.id}')" class="px-3 py-1.5 bg-[#2D1B10] hover:bg-black text-white text-xs font-bold rounded-lg transition">
+                    Confirmar / Pasar a Apartado
+                  </button>
+                </div>
+              ` : ''}
+
+              <div class="flex flex-wrap items-center gap-2 ml-auto">
+                ${order.status === "apartado" ? `
+                  <button onclick="changeOrderStatus('${order.id}', 'listo')" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition">
+                    🔔 Marcar "Listo para Recoger"
+                  </button>
+                ` : ''}
+                ${order.status === "listo" ? `
+                  <button onclick="changeOrderStatus('${order.id}', 'entregado')" class="px-3.5 py-1.5 bg-gray-700 hover:bg-black text-white text-xs font-bold rounded-lg transition">
+                    ✔️ Marcar como Entregado
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function processDeposit(orderId) {
+      const rawAmount = document.getElementById(`dep-amount-${orderId}`).value.trim();
+      const amountVal = rawAmount === "" ? 0 : parseFloat(rawAmount);
+      const rawTicket = document.getElementById(`dep-ticket-${orderId}`).value.trim();
+      const ticketVal = rawTicket === "" ? "0" : rawTicket;
+
+      if (isNaN(amountVal) || amountVal < 0) {
+        alert("Ingresa un monto válido (puedes poner 0 si no dejó anticipo).");
+        return;
+      }
+
+      const orderIndex = customerOrders.findIndex(o => o.id === orderId);
+      if (orderIndex === -1) return;
+
+      customerOrders[orderIndex].depositPaid = amountVal;
+      customerOrders[orderIndex].ticketNumber = ticketVal;
+      customerOrders[orderIndex].status = "apartado";
+
+      localStorage.setItem('jireh_customerOrders_v3', JSON.stringify(customerOrders));
+      renderAdminOrders();
+
+      const currentSearch = document.getElementById("track-order-input").value.trim();
+      if (currentSearch) {
+        renderOrderTrackingResults(currentSearch);
+      }
+      alert(` Pedido de ${customerOrders[orderIndex].customerName} actualizado a APARTADO${ticketVal !== "0" ? ` con Papelito #${ticketVal}` : ''}.`);
+    }
+
+    function changeOrderStatus(orderId, newStatus) {
+      const orderIndex = customerOrders.findIndex(o => o.id === orderId);
+      if (orderIndex === -1) return;
+
+      customerOrders[orderIndex].status = newStatus;
+      localStorage.setItem('jireh_customerOrders_v3', JSON.stringify(customerOrders));
+      renderAdminOrders();
+
+      const currentSearch = document.getElementById("track-order-input").value.trim();
+      if (currentSearch) {
+        renderOrderTrackingResults(currentSearch);
+      }
+    }
+
+    // --- DÍAS FESTIVOS Y CUPOS ---
+    function addNewCalendarEvent() {
+      const d = document.getElementById("new-event-date").value;
+      const icon = document.getElementById("new-event-icon").value;
+      const t = document.getElementById("new-event-title").value.trim();
+      const h = document.getElementById("new-event-time").value.trim() || "Todo el día";
+      if (!d || !t) {
+        alert("Selecciona la fecha y escribe el nombre del día festivo.");
+        return;
+      }
+      specialDates.push({ id: Date.now(), date: d, title: t, time: h, icon: icon });
+      localStorage.setItem('jireh_specialDates_v3', JSON.stringify(specialDates));
+      document.getElementById("new-event-title").value = "";
+      renderAdminModal();
+      renderVisualCalendar();
+      renderCalendarEvents();
+    }
+
+    function deleteCalendarEvent(id) {
+      specialDates = specialDates.filter(e => e.id !== id);
+      localStorage.setItem('jireh_specialDates_v3', JSON.stringify(specialDates));
+      renderAdminModal();
+      renderVisualCalendar();
+      renderCalendarEvents();
+    }
+
+    function saveDefaultLimit() {
+      const val = parseInt(document.getElementById("admin-default-limit").value);
+      if (val && val > 0) {
+        defaultDailyLimit = val;
+        localStorage.setItem('jireh_defaultLimit', defaultDailyLimit);
+        updateOrderDateCapacityBox(document.getElementById("order-date").value);
+        alert(`Límite diario general actualizado a ${defaultDailyLimit} piezas/filas.`);
+      }
+    }
+
+    function loadAdminDateInfo(dateStr) {
+      if (!dateStr) return;
+      const bar = document.getElementById("admin-date-status-bar");
+      const counter = document.getElementById("admin-date-counter");
+      const closeBtn = document.getElementById("admin-manual-close-btn");
+      const limitInput = document.getElementById("admin-specific-limit");
+
+      const st = getDateStatus(dateStr);
+      bar.classList.remove("hidden");
+      limitInput.value = st.limit;
+      counter.innerText = `Pedidos acumulados: ${st.count} / ${st.limit} (${st.isFull ? 'CERRADO' : 'ABIERTO'})`;
+      closeBtn.innerText = st.isFull ? "Reabrir Día" : "Cerrar Día Manualmente";
+    }
+
+    function saveSpecificDateLimit() {
+      const dateStr = document.getElementById("admin-specific-date").value;
+      const customLim = parseInt(document.getElementById("admin-specific-limit").value);
+      if (!dateStr || !customLim || customLim < 1) {
+        alert("Selecciona una fecha y un límite válido.");
+        return;
+      }
+      if (!dateBookings[dateStr]) dateBookings[dateStr] = { count: 0, customLimit: customLim, closed: false };
+      dateBookings[dateStr].customLimit = customLim;
+      dateBookings[dateStr].closed = dateBookings[dateStr].count >= customLim;
+
+      localStorage.setItem('jireh_dateBookings', JSON.stringify(dateBookings));
+      loadAdminDateInfo(dateStr);
+      updateOrderDateCapacityBox(document.getElementById("order-date").value);
+      alert(`Límite para el ${dateStr} fijado en ${customLim}.`);
+    }
+
+    function resetDateCount() {
+      const dateStr = document.getElementById("admin-specific-date").value;
+      if (!dateStr) return;
+      if (dateBookings[dateStr]) {
+        dateBookings[dateStr].count = 0;
+        dateBookings[dateStr].closed = false;
+        localStorage.setItem('jireh_dateBookings', JSON.stringify(dateBookings));
+        loadAdminDateInfo(dateStr);
+        updateOrderDateCapacityBox(document.getElementById("order-date").value);
+      }
+    }
+
+    function toggleManualCloseDate() {
+      const dateStr = document.getElementById("admin-specific-date").value;
+      if (!dateStr) return;
+      if (!dateBookings[dateStr]) dateBookings[dateStr] = { count: 0, customLimit: null, closed: false };
+      dateBookings[dateStr].closed = !dateBookings[dateStr].closed;
+      localStorage.setItem('jireh_dateBookings', JSON.stringify(dateBookings));
+      loadAdminDateInfo(dateStr);
+      updateOrderDateCapacityBox(document.getElementById("order-date").value);
+    }
+
+    // --- GESTIÓN DE UBICACIONES, HORARIOS Y GOOGLE MAPS ---
+    function renderAdminBranchesManager() {
+      const listEl = document.getElementById("admin-branches-list");
+      if (!listEl) return;
+
+      if (branches.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-[#635246]">No hay ubicaciones registradas.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = branches.map(b => `
+        <div class="bg-white p-3 rounded-xl border border-[#E8DFC8] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-[#2D1B10]">${b.name}</p>
+            <p class="text-[11px] text-[#635246]">${b.address} • ${b.hours}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="loadBranchToEdit('${b.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#2D1B10] text-white text-[11px] font-bold">
+              ✏️ Editar
+            </button>
+            <button type="button" onclick="deleteBranchFromPhone('${b.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 text-[11px] font-bold" title="Eliminar local">
+              🗑️
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadBranchToEdit(branchId) {
+      const b = branches.find(item => item.id === branchId);
+      if (!b) return;
+
+      document.getElementById("branch-form-title").innerText = `✏️ Editando: ${b.name}`;
+      document.getElementById("cancel-branch-edit-btn").classList.remove("hidden");
+      document.getElementById("save-branch-btn").innerText = "💾 Guardar Cambios de esta Ubicación";
+
+      document.getElementById("edit-branch-id").value = b.id;
+      document.getElementById("br-name").value = b.name || "";
+      document.getElementById("br-phone").value = b.phone || "";
+      document.getElementById("br-address").value = b.address || "";
+      document.getElementById("br-hours").value = b.hours || "";
+      document.getElementById("br-hot-hours").value = b.hotHours || "";
+      document.getElementById("br-maps").value = b.mapsUrl || "";
+
+      const box = document.getElementById("branch-editor-box");
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+      box.classList.add("ring-4", "ring-[#E2A740]/50");
+      setTimeout(() => box.classList.remove("ring-4", "ring-[#E2A740]/50"), 1200);
+    }
+
+    function resetBranchForm() {
+      document.getElementById("branch-form-title").innerText = "📍 Agregar Nueva Ubicación / Local";
+      document.getElementById("cancel-branch-edit-btn").classList.add("hidden");
+      document.getElementById("save-branch-btn").innerText = "💾 Guardar Ubicación";
+
+      document.getElementById("edit-branch-id").value = "";
+      document.getElementById("br-name").value = "";
+      document.getElementById("br-phone").value = "";
+      document.getElementById("br-address").value = "";
+      document.getElementById("br-hours").value = "";
+      document.getElementById("br-hot-hours").value = "";
+      document.getElementById("br-maps").value = "";
+    }
+
+    function saveBranchFromPhone() {
+      const editId = document.getElementById("edit-branch-id").value;
+      const name = document.getElementById("br-name").value.trim();
+      const phone = document.getElementById("br-phone").value.replace(/\D/g, '') || "50200000000";
+      const address = document.getElementById("br-address").value.trim();
+      const hours = document.getElementById("br-hours").value.trim();
+      const hotHours = document.getElementById("br-hot-hours").value.trim();
+      const mapsUrl = document.getElementById("br-maps").value.trim();
+
+      if (!name || !address || !hours) {
+        alert("Por favor completa el nombre del local, la dirección y el horario de atención.");
+        return;
+      }
+
+      if (editId) {
+        const idx = branches.findIndex(b => b.id === editId);
+        if (idx !== -1) {
+          branches[idx] = { ...branches[idx], name, phone, address, hours, hotHours, mapsUrl };
+        }
+        alert(` Ubicación "${name}" actualizada.`);
+      } else {
+        const newId = "loc-" + Date.now();
+        branches.push({ id: newId, name, phone, address, hours, hotHours, mapsUrl });
+        alert(`🎉 Nueva ubicación "${name}" agregada.`);
+      }
+
+      localStorage.setItem('jireh_branches_v3', JSON.stringify(branches));
+      resetBranchForm();
+      initBranchesUI();
+      renderAdminBranchesManager();
+    }
+
+    function deleteBranchFromPhone(branchId) {
+      if (branches.length <= 1) {
+        alert("Debes mantener al menos una ubicación activa.");
+        return;
+      }
+      if (!confirm("¿Seguro que deseas eliminar esta ubicación?")) return;
+
+      branches = branches.filter(b => b.id !== branchId);
+      localStorage.setItem('jireh_branches_v3', JSON.stringify(branches));
+      initBranchesUI();
+      renderAdminBranchesManager();
+    }
+
+    // --- esto pra editar ---
+    function renderAdminDesignEditor() {
+      document.getElementById("cfg-top-banner").value = siteSettings.topBanner;
+      document.getElementById("cfg-brand-name").value = siteSettings.brandName;
+      document.getElementById("cfg-brand-slogan").value = siteSettings.brandSlogan;
+      document.getElementById("cfg-hero-title").value = siteSettings.heroTitle;
+      document.getElementById("cfg-hero-subtitle").value = siteSettings.heroSubtitle;
+      document.getElementById("cfg-specials-subtitle").value = siteSettings.specialsSubtitle;
+
+      const listEl = document.getElementById("admin-sections-order-list");
+      listEl.innerHTML = sectionOrder.map((secId, idx) => {
+        const sec = sectionDefinitions[secId];
+        return `
+          <div class="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-[#E8DFC8]">
+            <span class="text-xs font-bold text-[#2D1B10]">${idx + 1}. ${sec.label}</span>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="moveSectionOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2.5 py-1 rounded bg-[#FAF7F2] border border-gray-300 text-xs font-bold disabled:opacity-30">⬆️ Subir</button>
+              <button type="button" onclick="moveSectionOrder(${idx}, 1)" ${idx === sectionOrder.length - 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded bg-[#FAF7F2] border border-gray-300 text-xs font-bold disabled:opacity-30">⬇️ Bajar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function moveSectionOrder(index, direction) {
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= sectionOrder.length) return;
+      const temp = sectionOrder[index];
+      sectionOrder[index] = sectionOrder[targetIndex];
+      sectionOrder[targetIndex] = temp;
+
+      localStorage.setItem('jireh_sectionOrder_v3', JSON.stringify(sectionOrder));
+      applySiteCustomization();
+      renderAdminDesignEditor();
+    }
+
+    function saveSiteTextsFromPhone() {
+      siteSettings = {
+        topBanner: document.getElementById("cfg-top-banner").value,
+        brandName: document.getElementById("cfg-brand-name").value,
+        brandSlogan: document.getElementById("cfg-brand-slogan").value,
+        heroTitle: document.getElementById("cfg-hero-title").value,
+        heroSubtitle: document.getElementById("cfg-hero-subtitle").value,
+        specialsSubtitle: document.getElementById("cfg-specials-subtitle").value
+      };
+      localStorage.setItem('jireh_siteSettings_v3', JSON.stringify(siteSettings));
+      applySiteCustomization();
+      alert("✅ ¡Los textos de tu página web han sido actualizados!");
+    }
+
+    function toggleSeasonalVisibility(productId) {
+      if (hiddenProducts[productId]) {
+        delete hiddenProducts[productId];
+      } else {
+        hiddenProducts[productId] = true;
+      }
+      localStorage.setItem('jireh_hiddenProducts', JSON.stringify(hiddenProducts));
+      renderAdminProductsManager();
+      renderProducts();
+      renderEspeciales();
+    }
+
+    function toggleProductStock(productId) {
+      if (outOfStock[productId]) {
+        delete outOfStock[productId];
+      } else {
+        outOfStock[productId] = true;
+      }
+      localStorage.setItem('jireh_outOfStock', JSON.stringify(outOfStock));
+      renderAdminProductsManager();
+      renderProducts();
+      renderEspeciales();
+    }
+
+    function toggleHighDemand(status) {
+      isHighDemand = status;
+      localStorage.setItem('jireh_highDemand', JSON.stringify(isHighDemand));
+      applyHighDemandUI();
+    }
+
+    function applyHighDemandUI() {
+      const banner = document.getElementById("demand-banner");
+      const cartMsg = document.getElementById("cart-disabled-msg");
+      const cartBtn = document.getElementById("cart-submit-btn");
+
+      if (isHighDemand) {
+        banner.classList.remove("hidden");
+        cartMsg.classList.remove("hidden");
+        cartBtn.classList.add("opacity-50", "cursor-not-allowed");
+      } else {
+        banner.classList.add("hidden");
+        cartMsg.classList.add("hidden");
+        cartBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      }
+    }
+
+    applySiteCustomization();
+    initBranchesUI();
+    document.getElementById("order-date").value = selectedDateStr;
+    updateOrderDateCapacityBox(selectedDateStr);
+    applyHighDemandUI();
+    renderCategories();
+    renderProducts();
+    renderEspeciales();
+    renderVisualCalendar();
+    renderCalendarEvents();
+    updateCartUI();
+  </script>
+</body>
+</html>
