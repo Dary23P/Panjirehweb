@@ -102,7 +102,7 @@
         Calendario de Eventos y Días Festivos
       </h2>
       <p class="text-[#635246] text-sm md:text-base mt-2 max-w-xl mx-auto">
-        Descubre nuestras fechas festivas, temporadas especiales y horneadas destacadas del año.
+        Descubre nuestras fechas festivas de Guatemala, temporadas especiales y horneadas destacadas del año.
       </p>
     </div>
 
@@ -213,7 +213,7 @@
             <textarea id="order-notes" rows="2" required placeholder="Ej. 1 Pastel Golden entero + 20 Shecas" class="w-full text-sm px-3 py-2 border border-[#E8DFC8] rounded-xl focus:outline-none focus:border-[#E2A740]"></textarea>
           </div>
           <button type="submit" id="calendar-submit-btn" class="w-full bg-[#E2A740] hover:bg-[#D49826] text-[#2D1B10] py-3 rounded-xl font-bold text-sm shadow transition">
-            Registrar Encargo y Enviar
+            Registrar Encargo en la Página
           </button>
         </form>
       </div>
@@ -267,8 +267,12 @@
           Por alta demanda, la recepción de pedidos está pausada temporalmente.
         </div>
 
-        <button id="cart-submit-btn" onclick="sendOrderWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white py-3.5 rounded-xl font-bold text-center flex items-center justify-center gap-2 shadow-md transition">
-          <span>Enviar Pedido a WhatsApp</span>
+        <button id="cart-submit-btn" onclick="sendOrderWhatsApp(false)" class="w-full bg-[#2D1B10] hover:bg-black text-white py-3.5 rounded-xl font-bold text-center flex items-center justify-center gap-2 shadow-md transition">
+          <span>✅ Confirmar y Guardar Pedido en la Página</span>
+        </button>
+
+        <button id="cart-whatsapp-btn" onclick="sendOrderWhatsApp(true)" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white py-2.5 rounded-xl font-semibold text-xs text-center flex items-center justify-center gap-2 transition">
+          <span>💬 Guardar y también enviar por WhatsApp (Opcional)</span>
         </button>
       </div>
     </div>
@@ -312,6 +316,10 @@
             </div>
             <select id="admin-branch-filter" onchange="renderAdminOrders()" class="text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white font-bold text-[#2D1B10]"></select>
           </div>
+
+          <!-- RESUMEN RÁPIDO DE PEDIDOS -->
+          <div id="admin-orders-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
+
           <div id="admin-orders-list" class="space-y-3"></div>
         </div>
 
@@ -393,12 +401,12 @@
           </div>
         </div>
 
-        <!-- SUBPESTAÑA 3: DÍAS FESTIVOS CON ÍCONOS Y CUPOS POR FECHA -->
+        <!-- SUBPESTAÑA 3: DÍAS FESTIVOS DE GUATEMALA, WHATSAPP Y CUPOS -->
         <div id="admin-subtab-cupos" class="hidden space-y-5">
           <!-- AGREGAR DÍA FESTIVO / EVENTO CON ÍCONO -->
           <div class="p-4 rounded-2xl bg-[#FBF4E8] border border-[#E2A740]/50 space-y-3">
-            <h4 class="text-xs font-bold uppercase text-[#B37B24] tracking-wider">🎄 Agregar Día Festivo o Evento Especial al Calendario:</h4>
-            <p class="text-xs text-[#635246]">Elige un ícono (bota navideña, bastones, árbol, etc.) para que ese día destaque visualmente en el calendario.</p>
+            <h4 class="text-xs font-bold uppercase text-[#B37B24] tracking-wider">🇬🇹 Agregar Día Festivo o Evento Especial al Calendario:</h4>
+            <p class="text-xs text-[#635246]">Elige un ícono temático de Guatemala, Navidad o celebraciones para destacar el día.</p>
             
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
@@ -408,16 +416,36 @@
               <div>
                 <label class="block text-[10px] font-bold text-[#2D1B10] uppercase mb-1">Ícono Temático del Día:</label>
                 <select id="new-event-icon" class="w-full text-xs px-3 py-2 border border-[#E8DFC8] rounded-xl bg-white font-semibold">
-                  <option value="🎄">🎄 Árbol de Navidad / Festivo</option>
-                  <option value="🧦">🧦 Bota Navideña</option>
-                  <option value="🍬">🍬 Bastones de Caramelo</option>
-                  <option value="🎅">🎅 Temporada Navideña</option>
-                  <option value="👑">👑 Día de Reyes (Rosca)</option>
-                  <option value="🌼">🌼 Día de Muertos / Noviembre</option>
-                  <option value="❤️">❤️ Día del Cariño / Especial</option>
-                  <option value="💐">💐 Día de la Madre</option>
-                  <option value="🎂">🎂 Celebración / Pasteles</option>
-                  <option value="🥖">🥖 Horneada Especial</option>
+                  <optgroup label="🇬🇹 Fechas de Guatemala">
+                    <option value="🇬🇹">🇬🇹 Independencia / Fiesta Patria (15 sep)</option>
+                    <option value="🪁">🪁 Barriletes / Todos los Santos (1 nov)</option>
+                    <option value="🔥">🔥 Quema del Diablo / Antorcha</option>
+                    <option value="💜">💜 Semana Santa / Cuaresma</option>
+                    <option value="✝️">✝️ Viernes Santo / Procesiones</option>
+                    <option value="🌹">🌹 Virgen de Guadalupe (12 dic)</option>
+                    <option value="🎡">🎡 Feria / Asunción (15 ago)</option>
+                    <option value="🌼">🌼 Día de Muertos / Pan de Muerto</option>
+                    <option value="🫔">🫔 Temporada de Tamales / Fiestas</option>
+                    <option value="🥁">🥁 Desfiles / Bandas Escolares</option>
+                    <option value="⛪">⛪ Fiesta Patronal / Esquipulas</option>
+                    <option value="🛠️">🛠️ Día del Trabajo (1 mayo)</option>
+                  </optgroup>
+                  <optgroup label="🎄 Navidad y Fin de Año">
+                    <option value="🎄">🎄 Árbol de Navidad / Nochebuena</option>
+                    <option value="🧦">🧦 Bota Navideña</option>
+                    <option value="🍬">🍬 Bastones de Caramelo</option>
+                    <option value="🎅">🎅 Temporada Navideña / Posadas</option>
+                    <option value="🕯️">🕯️ Velas / Posadas</option>
+                    <option value="🎆">🎆 Fin de Año / Año Nuevo</option>
+                    <option value="👑">👑 Día de Reyes (Rosca)</option>
+                  </optgroup>
+                  <optgroup label="💐 Celebraciones y Panadería">
+                    <option value="❤️">❤️ Día del Cariño (14 feb)</option>
+                    <option value="💐">💐 Día de la Madre (10 mayo)</option>
+                    <option value="👔">👔 Día del Padre (17 junio)</option>
+                    <option value="🎂">🎂 Cumpleaños / Pasteles</option>
+                    <option value="🥖">🥖 Horneada Especial</option>
+                  </optgroup>
                 </select>
               </div>
             </div>
@@ -433,7 +461,7 @@
             <div id="admin-events-list" class="space-y-1.5 pt-2"></div>
           </div>
 
-          <!-- INTERRUPTOR DE ALTA DEMANDA Y LÍMITE DE CUPOS -->
+          <!-- INTERRUPTOR DE ALTA DEMANDA -->
           <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E8DFC8] flex items-center justify-between">
             <div>
               <h4 class="font-bold text-sm text-[#2D1B10]">Pausar pedidos por alta demanda</h4>
@@ -445,6 +473,19 @@
             </label>
           </div>
 
+          <!-- INTERRUPTOR DE WHATSAPP -->
+          <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E8DFC8] flex items-center justify-between">
+            <div>
+              <h4 class="font-bold text-sm text-[#2D1B10]">Mostrar botón de WhatsApp</h4>
+              <p class="text-xs text-[#635246]">Si lo apagas, los pedidos solo se guardan en la página.</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="toggle-whatsapp" onchange="toggleWhatsAppButton(this.checked)" class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#25D366]"></div>
+            </label>
+          </div>
+
+          <!-- LÍMITE DE CUPOS -->
           <div class="p-4 rounded-2xl bg-white border border-[#E8DFC8] space-y-3">
             <h4 class="text-xs font-bold uppercase text-[#B37B24] tracking-wider">📊 Control de Límite de Pedidos por Fecha:</h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -609,10 +650,10 @@
 
     let branches = JSON.parse(localStorage.getItem('jireh_branches_v3')) || defaultBranches;
 
-    // 1. TUS PRODUCTOS EXACTOS
+    // 1. PRODUCTOS
     const defaultProducts = [
       { id: 1, name: "Fila de Francés", price: 3.00, desc: "Tradicional fila de pan francés", cat: "sal", isSpecial: false, image: "" },
-      { id: 2, name: "Pirujo Pequeño", price: 0.75, desc: "pan neutro, ideal pararealzar el sabor de ", cat: "sal", isSpecial: false, image: "" },
+      { id: 2, name: "Pirujo Pequeño", price: 0.75, desc: "Pan neutro, ideal para realzar el sabor de tus comidas", cat: "sal", isSpecial: false, image: "" },
       { id: 3, name: "Pirujo Grande", price: 2.50, desc: "Ideal para el desayuno o la cena", cat: "sal", isSpecial: false, image: "" },
       { id: 4, name: "Baguette", price: 4.00, desc: "Hogaza larga estilo rústico", cat: "sal", isSpecial: false, image: "" },
       { id: 5, name: "Pan Integral", price: 2.00, desc: "Elaborado con harina integral indicado para una dieta saludable", cat: "sal", isSpecial: false, image: "" },
@@ -624,7 +665,7 @@
       { id: 11, name: "Shecas", price: 4.00, desc: "Especialidad tradicional (2 por Q6.00)", cat: "dulce", isSpecial: true, badge: "Oferta 2 x Q6", image: "" },
       { id: 12, name: "Pan Galleta (Unidad)", price: 2.00, desc: "Toque dulce y tostado", cat: "dulce", isSpecial: false, image: "" },
       { id: 13, name: "Fila de Pan Galleta", price: 10.00, desc: "Presentación completa en tira", cat: "dulce", isSpecial: false, image: "" },
-      { id: 14, name: "Campechana", price: 4.00, desc: "Dulsor y tostado", cat: "dulce", isSpecial: false, image: "" },
+      { id: 14, name: "Campechana", price: 4.00, desc: "Dulzor y tostado", cat: "dulce", isSpecial: false, image: "" },
       { id: 15, name: "Paquete de Champurradas", price: 8.00, desc: "Champurradas con un toque especial", cat: "dulce", isSpecial: false, variants: ["Especial", "Integral"], image: "" },
       { id: 16, name: "Volován de Carne", price: 10.00, desc: "Hojaldre crujiente relleno de carne sazonada", cat: "especiales", isSpecial: true, badge: "Favorito de la Casa", image: "" },
       { id: 17, name: "Pan de Manteca Grande", price: 4.00, desc: "Receta tradicional de manteca", cat: "especiales", isSpecial: true, badge: "Tradicional", image: "" },
@@ -633,11 +674,10 @@
       { id: 20, name: "Porción Pastel Golden", price: 8.00, desc: "Rebanada individual de la receta insignia", cat: "postres", isSpecial: true, badge: "Pastelería", image: "" },
       { id: 21, name: "Pastel Golden Entero", price: 80.00, desc: "Para celebraciones familiares y cumpleaños", cat: "postres", isSpecial: true, badge: "Pastel Festivo", image: "" },
       { id: 22, name: "Chocolate Artesanal", price: 35.00, desc: "Tableta aromática para preparar chocolate de taza", cat: "especiales", isSpecial: true, badge: "Para Acompañar", image: "" },
-      
       // PRODUCTOS DE TEMPORADA
       { id: 24, name: "Pan de Muerto", price: 6.00, desc: "Receta artesanal con tradición", cat: "dulce", isSpecial: true, seasonal: true, badge: "Especial Octubre", image: "" },
       { id: 25, name: "Rosca de Reyes", price: 45.00, desc: "Perfecto para compartir en familia", cat: "dulce", isSpecial: true, seasonal: true, badge: "Especial Enero", image: "" },
-      { id: 26, name: "Torta navideña", price: 45.00, desc: "Torta tradicionalcon un toque de queso y pasas ideal para compartir en familia", cat: "dulce", isSpecial: true, seasonal: true, badge: "Especial Diciembre", image: "" },
+      { id: 26, name: "Torta navideña", price: 45.00, desc: "Torta tradicional con un toque de queso y pasas ideal para compartir en familia", cat: "dulce", isSpecial: true, seasonal: true, badge: "Especial Diciembre", image: "" },
       { id: 27, name: "Pirujo Navideño Grande", price: 45.00, desc: "Para compartir en familia y todo tu lindo hogar", cat: "sal", isSpecial: true, seasonal: true, badge: "Especial Diciembre", image: "" },
       { id: 28, name: "Magdalena Navideña", price: 3.00, desc: "Receta tradicional con un sabor a naranja", cat: "dulce", isSpecial: true, seasonal: true, badge: "Especial Diciembre", image: "" }
     ];
@@ -673,20 +713,27 @@
       { id: "postres", label: "Pastelería & Repostería" }
     ];
 
-    // DÍAS FESTIVOS Y EVENTOS DEL CALENDARIO CON ÍCONOS TEMÁTICOS
+    // DÍAS FESTIVOS Y EVENTOS DE GUATEMALA
     const defaultEvents = [
-      { id: 101, date: "2026-11-01", title: "Día de Todos los Santos - Pan de Muerto", time: "Todo el día", icon: "🌼" },
-      { id: 102, date: "2026-12-24", title: "Nochebuena - Torta y Pirujo Navideño", time: "Desde 6:00 AM", icon: "🧦" },
-      { id: 103, date: "2026-12-25", title: "Navidad - Horneada Festiva", time: "7:00 AM – 6:00 PM", icon: "🍬" },
-      { id: 104, date: "2026-12-31", title: "Fin de Año - Baguettes y Pasteles", time: "Desde 6:00 AM", icon: "🎄" },
-      { id: 105, date: "2027-01-06", title: "Día de Reyes - Rosca Tradicional", time: "Todo el día", icon: "👑" }
+      { id: 101, date: "2026-09-15", title: "Día de la Independencia de Guatemala", time: "Todo el día", icon: "🇬🇹" },
+      { id: 102, date: "2026-11-01", title: "Día de Todos los Santos - Pan de Muerto", time: "Todo el día", icon: "🪁" },
+      { id: 103, date: "2026-12-07", title: "Quema del Diablo", time: "Desde 5:00 PM", icon: "🔥" },
+      { id: 104, date: "2026-12-12", title: "Día de la Virgen de Guadalupe", time: "Todo el día", icon: "🌹" },
+      { id: 105, date: "2026-12-24", title: "Nochebuena - Torta y Pirujo Navideño", time: "Desde 6:00 AM", icon: "🎄" },
+      { id: 106, date: "2026-12-25", title: "Navidad - Horneada Festiva", time: "7:00 AM – 6:00 PM", icon: "🧦" },
+      { id: 107, date: "2026-12-31", title: "Fin de Año - Baguettes y Pasteles", time: "Desde 6:00 AM", icon: "🎆" },
+      { id: 108, date: "2027-01-06", title: "Día de Reyes - Rosca Tradicional", time: "Todo el día", icon: "👑" },
+      { id: 109, date: "2027-02-14", title: "Día del Cariño - Postres Especiales", time: "Todo el día", icon: "❤️" },
+      { id: 110, date: "2027-05-10", title: "Día de la Madre - Pasteles y Repostería", time: "Todo el día", icon: "💐" }
     ];
 
-    let specialDates = JSON.parse(localStorage.getItem('jireh_specialDates_v3')) || defaultEvents;
+    let specialDates = JSON.parse(localStorage.getItem('jireh_specialDates_v4')) || defaultEvents;
     let defaultDailyLimit = parseInt(localStorage.getItem('jireh_defaultLimit')) || 30;
     let dateBookings = JSON.parse(localStorage.getItem('jireh_dateBookings')) || {};
     let outOfStock = JSON.parse(localStorage.getItem('jireh_outOfStock')) || {};
     let isHighDemand = JSON.parse(localStorage.getItem('jireh_highDemand')) || false;
+    let enableWhatsApp = JSON.parse(localStorage.getItem('jireh_enableWhatsApp'));
+    if (enableWhatsApp === null) enableWhatsApp = true;
     let hiddenProducts = JSON.parse(localStorage.getItem('jireh_hiddenProducts')) || { 24: true, 25: true, 26: true, 27: true, 28: true };
     let customerOrders = JSON.parse(localStorage.getItem('jireh_customerOrders_v3')) || [];
 
@@ -1054,7 +1101,7 @@
         detail.innerText = `Cupo disponible: ${st.remaining} lugares restantes (${st.count} de ${st.limit} reservados).`;
         submitBtn.disabled = false;
         submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
-        submitBtn.innerText = "Registrar Encargo y Enviar";
+        submitBtn.innerText = "Registrar Encargo en la Página";
       }
     }
 
@@ -1113,16 +1160,17 @@
       document.getElementById("track-order-input").value = createdOrder.customerName;
       renderOrderTrackingResults(createdOrder.customerName);
 
-      const branchObj = branches.find(b => b.id === branchId) || branches[0];
-      let msg = `¡Hola Panadería Jireh! Quisiera apartar un encargo especial:%0A%0A`;
-      msg += `👤 *Nombre:* ${encodeURIComponent(name)}%0A`;
-      msg += `📍 *Local de Recogida:* ${encodeURIComponent(createdOrder.branchName)}%0A`;
-      msg += `📅 *Fecha:* ${encodeURIComponent(date)}%0A`;
-      msg += `⏰ *Hora estimada:* ${encodeURIComponent(time)}%0A`;
-      msg += `🥖 *Cantidad estimada:* ${qty} unidades/filas%0A`;
-      msg += `📝 *Detalle del pedido:*%0A${encodeURIComponent(notes)}`;
-
-      window.open(`https://wa.me/${branchObj.phone}?text=${msg}`, "_blank");
+      if (enableWhatsApp) {
+        const branchObj = branches.find(b => b.id === branchId) || branches[0];
+        let msg = `¡Hola Panadería Jireh! Quisiera apartar un encargo especial:%0A%0A`;
+        msg += `👤 *Nombre:* ${encodeURIComponent(name)}%0A`;
+        msg += `📍 *Local de Recogida:* ${encodeURIComponent(createdOrder.branchName)}%0A`;
+        msg += `📅 *Fecha:* ${encodeURIComponent(date)}%0A`;
+        msg += `⏰ *Hora estimada:* ${encodeURIComponent(time)}%0A`;
+        msg += `🥖 *Cantidad estimada:* ${qty} unidades/filas%0A`;
+        msg += `📝 *Detalle del pedido:*%0A${encodeURIComponent(notes)}`;
+        window.open(`https://wa.me/${branchObj.phone}?text=${msg}`, "_blank");
+      }
     }
 
     // ================= NAVEGACIÓN Y CATÁLOGO CON IMÁGENES =================
@@ -1338,7 +1386,7 @@
       document.getElementById("cart-drawer").classList.toggle("hidden");
     }
 
-    function sendOrderWhatsApp() {
+    function sendOrderWhatsApp(alsoSendWhatsApp = false) {
       if (isHighDemand) {
         alert("Por el momento no estamos recibiendo más encargos por alta demanda de pedidos para no saturarnos. Agradecemos su comprensión.");
         return;
@@ -1385,20 +1433,21 @@
       updateCartUI();
       toggleCart();
 
-      alert(`✅ ¡Pedido Confirmado!\n\nA nombre de: ${createdOrder.customerName}\nLocal de recogida: ${createdOrder.branchName}\nPuedes consultar su estado en "🔍 Mi Pedido" escribiendo tu nombre.`);
+      alert(`✅ ¡Pedido Confirmado y Guardado!\n\nA nombre de: ${createdOrder.customerName}\nLocal de recogida: ${createdOrder.branchName}\nPuedes consultar su estado en "🔍 Mi Pedido" escribiendo tu nombre.`);
 
       document.getElementById("track-order-input").value = createdOrder.customerName;
       switchTab("rastreo");
       renderOrderTrackingResults(createdOrder.customerName);
 
-      const branchObj = branches.find(b => b.id === branchId) || branches[0];
-      let msg = "¡Hola Panadería Jireh! Quiero encargar este pedido:%0A%0A";
-      msg += `👤 *Cliente:* ${encodeURIComponent(customerName)}%0A`;
-      msg += `📍 *Local de Recogida:* ${encodeURIComponent(createdOrder.branchName)}%0A%0A`;
-      msg += whatsappLines;
-      msg += `%0A*Total estimado: Q${total.toFixed(2)}*%0A%0A¿A qué hora podría pasar a recogerlo?`;
-
-      window.open(`https://wa.me/${branchObj.phone}?text=${msg}`, "_blank");
+      if (alsoSendWhatsApp && enableWhatsApp) {
+        const branchObj = branches.find(b => b.id === branchId) || branches[0];
+        let msg = "¡Hola Panadería Jireh! Quiero encargar este pedido:%0A%0A";
+        msg += `👤 *Cliente:* ${encodeURIComponent(customerName)}%0A`;
+        msg += `📍 *Local de Recogida:* ${encodeURIComponent(createdOrder.branchName)}%0A%0A`;
+        msg += whatsappLines;
+        msg += `%0A*Total estimado: Q${total.toFixed(2)}*%0A%0A¿A qué hora podría pasar a recogerlo?`;
+        window.open(`https://wa.me/${branchObj.phone}?text=${msg}`, "_blank");
+      }
     }
 
     // ================= PANEL DE ADMINISTRACIÓN =================
@@ -1432,6 +1481,7 @@
       renderAdminBranchesManager();
 
       document.getElementById("toggle-demand").checked = isHighDemand;
+      document.getElementById("toggle-whatsapp").checked = enableWhatsApp;
       document.getElementById("admin-default-limit").value = defaultDailyLimit;
 
       const adminEventsEl = document.getElementById("admin-events-list");
@@ -1658,7 +1708,7 @@
       renderEspeciales();
     }
 
-    // --- GESTIÓN DE PEDIDOS (PAPELITO OPCIONAL CON 0 Y SIN DUPLICADOS) ---
+    // --- GESTIÓN DE PEDIDOS (RESUMEN + PAPELITO OPCIONAL CON 0 Y SIN DUPLICADOS) ---
     function renderAdminOrders() {
       const filterBranch = document.getElementById("admin-branch-filter").value;
       const listEl = document.getElementById("admin-orders-list");
@@ -1666,6 +1716,30 @@
       const filteredOrders = filterBranch === "todas" 
         ? customerOrders 
         : customerOrders.filter(o => o.branchId === filterBranch);
+
+      const countPend = filteredOrders.filter(o => o.status === "pendiente").length;
+      const countApar = filteredOrders.filter(o => o.status === "apartado").length;
+      const countList = filteredOrders.filter(o => o.status === "listo").length;
+      const countEntr = filteredOrders.filter(o => o.status === "entregado").length;
+
+      document.getElementById("admin-orders-summary").innerHTML = `
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+          <p class="text-lg font-bold text-amber-900">${countPend}</p>
+          <p class="text-[10px] font-bold uppercase text-amber-700">Pendientes</p>
+        </div>
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-2.5">
+          <p class="text-lg font-bold text-blue-900">${countApar}</p>
+          <p class="text-[10px] font-bold uppercase text-blue-700">Apartados</p>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+          <p class="text-lg font-bold text-emerald-900">${countList}</p>
+          <p class="text-[10px] font-bold uppercase text-emerald-700">Listos</p>
+        </div>
+        <div class="bg-gray-100 border border-gray-300 rounded-xl p-2.5">
+          <p class="text-lg font-bold text-gray-800">${countEntr}</p>
+          <p class="text-[10px] font-bold uppercase text-gray-600">Entregados</p>
+        </div>
+      `;
 
       if (filteredOrders.length === 0) {
         listEl.innerHTML = `<p class="text-center text-xs text-[#635246] py-8">No hay pedidos registrados para este local todavía.</p>`;
@@ -1758,7 +1832,7 @@
       if (currentSearch) {
         renderOrderTrackingResults(currentSearch);
       }
-      alert(` Pedido de ${customerOrders[orderIndex].customerName} actualizado a APARTADO${ticketVal !== "0" ? ` con Papelito #${ticketVal}` : ''}.`);
+      alert(`✅ Pedido de ${customerOrders[orderIndex].customerName} actualizado a APARTADO${ticketVal !== "0" ? ` con Papelito #${ticketVal}` : ''}.`);
     }
 
     function changeOrderStatus(orderId, newStatus) {
@@ -1786,7 +1860,7 @@
         return;
       }
       specialDates.push({ id: Date.now(), date: d, title: t, time: h, icon: icon });
-      localStorage.setItem('jireh_specialDates_v3', JSON.stringify(specialDates));
+      localStorage.setItem('jireh_specialDates_v4', JSON.stringify(specialDates));
       document.getElementById("new-event-title").value = "";
       renderAdminModal();
       renderVisualCalendar();
@@ -1795,7 +1869,7 @@
 
     function deleteCalendarEvent(id) {
       specialDates = specialDates.filter(e => e.id !== id);
-      localStorage.setItem('jireh_specialDates_v3', JSON.stringify(specialDates));
+      localStorage.setItem('jireh_specialDates_v4', JSON.stringify(specialDates));
       renderAdminModal();
       renderVisualCalendar();
       renderCalendarEvents();
@@ -1947,7 +2021,7 @@
         if (idx !== -1) {
           branches[idx] = { ...branches[idx], name, phone, address, hours, hotHours, mapsUrl };
         }
-        alert(` Ubicación "${name}" actualizada.`);
+        alert(`✅ Ubicación "${name}" actualizada.`);
       } else {
         const newId = "loc-" + Date.now();
         branches.push({ id: newId, name, phone, address, hours, hotHours, mapsUrl });
@@ -1973,7 +2047,7 @@
       renderAdminBranchesManager();
     }
 
-    // --- esto pra editar ---
+    // --- EDITAR TEXTOS Y MOVER SECCIONES ---
     function renderAdminDesignEditor() {
       document.getElementById("cfg-top-banner").value = siteSettings.topBanner;
       document.getElementById("cfg-brand-name").value = siteSettings.brandName;
@@ -2069,11 +2143,30 @@
       }
     }
 
+    function toggleWhatsAppButton(status) {
+      enableWhatsApp = status;
+      localStorage.setItem('jireh_enableWhatsApp', JSON.stringify(enableWhatsApp));
+      applyWhatsAppUI();
+    }
+
+    function applyWhatsAppUI() {
+      const waBtn = document.getElementById("cart-whatsapp-btn");
+      if (waBtn) {
+        if (enableWhatsApp) {
+          waBtn.classList.remove("hidden");
+        } else {
+          waBtn.classList.add("hidden");
+        }
+      }
+    }
+
+    // Inicialización al cargar la página
     applySiteCustomization();
     initBranchesUI();
     document.getElementById("order-date").value = selectedDateStr;
     updateOrderDateCapacityBox(selectedDateStr);
     applyHighDemandUI();
+    applyWhatsAppUI();
     renderCategories();
     renderProducts();
     renderEspeciales();
